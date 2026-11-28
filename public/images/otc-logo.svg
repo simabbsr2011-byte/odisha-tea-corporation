@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 120" width="100%" height="100%">
+  <defs>
+    <!-- Gold Metallic Gradients -->
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E5C77A" />
+      <stop offset="50%" stop-color="#C7A45B" />
+      <stop offset="100%" stop-color="#9E7D3B" />
+    </linearGradient>
+    <linearGradient id="sealGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#7A2222" />
+      <stop offset="100%" stop-color="#541414" />
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#000" flood-opacity="0.3"/>
+    </filter>
+  </defs>
+
+  <!-- Left Circular Seal (Badge) -->
+  <g transform="translate(60, 60)">
+    <!-- Outer gold ring -->
+    <circle r="46" fill="url(#sealGrad)" stroke="url(#goldGrad)" stroke-width="2.5" filter="url(#shadow)"/>
+    <circle r="41" fill="none" stroke="url(#goldGrad)" stroke-width="1" stroke-dasharray="2,2"/>
+    
+    <!-- Top Arc Text: ODISHA -->
+    <path id="topArc" d="M -32,-8 A 33,33 0 0,1 32,-8" fill="none"/>
+    <text font-family="'Cinzel', 'Playfair Display', serif" font-size="9" font-weight="700" fill="#F7F1E5" letter-spacing="3.5">
+      <textPath href="#topArc" startOffset="50%" text-anchor="middle">ODISHA</textPath>
+    </text>
+
+    <!-- Center Cup & TEA banner -->
+    <g transform="translate(0, 0)">
+      <!-- Mini Teacup icon -->
+      <path d="M -9,-6 C -9,-6 -8,-1 0,-1 C 8,-1 9,-6 9,-6 Z" fill="none" stroke="url(#goldGrad)" stroke-width="1.2"/>
+      <path d="M 9,-4 C 11,-4 12,-3 12,-2 C 12,-1 11,0 9,0" fill="none" stroke="url(#goldGrad)" stroke-width="1"/>
+      <line x1="-6" y1="1" x2="6" y2="1" stroke="url(#goldGrad)" stroke-width="1.2"/>
+      <!-- Steam -->
+      <path d="M -3,-10 C -4,-8 -2,-7 -3,-6" fill="none" stroke="url(#goldGrad)" stroke-width="0.8" opacity="0.8"/>
+      <path d="M 0,-11 C -1,-9 1,-8 0,-7" fill="none" stroke="url(#goldGrad)" stroke-width="0.8" opacity="0.8"/>
+      <path d="M 3,-10 C 2,-8 4,-7 3,-6" fill="none" stroke="url(#goldGrad)" stroke-width="0.8" opacity="0.8"/>
+      <!-- TEA Text -->
+      <text x="0" y="11" font-family="'Cinzel', 'Playfair Display', serif" font-size="13" font-weight="900" fill="#FFFFFF" text-anchor="middle" letter-spacing="2">TEA</text>
+    </g>
+
+    <!-- Bottom Arc Text: CORPORATION -->
+    <path id="botArc" d="M -34,10 A 35,35 0 0,0 34,10" fill="none"/>
+    <text font-family="'Cinzel', 'Playfair Display', serif" font-size="7" font-weight="700" fill="#F7F1E5" letter-spacing="2">
+      <textPath href="#botArc" startOffset="50%" text-anchor="middle">CORPORATION</textPath>
+    </text>
+  </g>
+
+  <!-- Right Typography (Wordmark) -->
+  <g transform="translate(125, 45)">
+    <text x="0" y="0" font-family="'Cinzel', 'Playfair Display', Georgia, serif" font-size="20" font-weight="700" fill="#F7F1E5" letter-spacing="4">
+      ODISHA TEA
+    </text>
+    <text x="0" y="24" font-family="'Cinzel', 'Playfair Display', Georgia, serif" font-size="13" font-weight="600" fill="url(#goldGrad)" letter-spacing="6">
+      CORPORATION
+    </text>
+    
+    <!-- Thin divider -->
+    <line x1="0" y1="34" x2="210" y2="34" stroke="url(#goldGrad)" stroke-width="0.8" opacity="0.5"/>
+    
+    <!-- Tagline: The Healthy Life Style -->
+    <text x="0" y="47" font-family="'Plus Jakarta Sans', 'Inter', sans-serif" font-size="9" font-weight="400" fill="#E9DCC5" letter-spacing="3.2" text-transform="uppercase">
+      The Healthy Life Style
+    </text>
+  </g>
+</svg>
