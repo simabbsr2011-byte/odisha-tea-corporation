@@ -87,7 +87,7 @@ export const ContactSection: React.FC = () => {
                       Registered Address
                     </span>
                     <span className="text-sm text-[#F7F1E5] font-light">
-                      Odisha Tea Corporation, Odisha, India
+                      Odisha Tea Corporation, At-Chatrapur, Dist- Ganjam, Odisha - 761020
                     </span>
                   </div>
                 </div>

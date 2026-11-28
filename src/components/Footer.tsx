@@ -88,7 +88,7 @@ export const Footer: React.FC = () => {
             </h4>
             <p className="font-sans text-xs text-[#E9DCC5]/80 font-light leading-relaxed mb-4">
               Odisha Tea Corporation<br />
-              Odisha, India
+              At-Chatrapur, Dist- Ganjam, Odisha - 761020
             </p>
             <p className="font-sans text-xs text-[#E9DCC5]/80 font-light leading-relaxed mb-6">
               Email: contact@odishateacorporation.com<br />
