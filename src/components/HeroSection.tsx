@@ -94,7 +94,7 @@ export const HeroSection: React.FC = () => {
   useEffect(() => {
     const handleResize = () => {
       if (!canvasRef.current) return;
-      const dpr = window.devicePixelRatio || 1;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvasRef.current.width = Math.round(window.innerWidth * dpr);
       canvasRef.current.height = Math.round(window.innerHeight * dpr);
       const ctx = canvasRef.current.getContext('2d');
@@ -178,9 +178,9 @@ export const HeroSection: React.FC = () => {
   }, []);
 
   return (
-    <div ref={containerRef} id="hero" className="relative h-[380vh] w-full bg-[#09291E]">
+    <div ref={containerRef} id="hero" className="relative h-[280vh] sm:h-[340vh] lg:h-[380vh] w-full bg-[#09291E]">
       {/* Sticky Viewport Container */}
-      <div className="sticky top-0 h-screen w-full overflow-hidden">
+      <div className="sticky top-0 h-[100dvh] w-full overflow-hidden">
         {/* Canvas for 60fps frame scrubbing */}
         <canvas
           ref={canvasRef}
@@ -194,40 +194,40 @@ export const HeroSection: React.FC = () => {
         {/* Stage 1 Editorial Headlines */}
         <div
           ref={textStage1Ref}
-          className="relative z-20 h-full max-w-7xl mx-auto px-6 sm:px-12 flex flex-col justify-center items-start transition-opacity duration-300 will-change-transform"
+          className="relative z-20 h-full max-w-7xl mx-auto px-5 sm:px-12 flex flex-col justify-center items-start transition-opacity duration-300 will-change-transform"
         >
-          <div className="max-w-2xl pt-16 sm:pt-0">
+          <div className="max-w-2xl pt-20 sm:pt-0">
             {/* Editorial Kicker */}
-            <div className="inline-flex items-center gap-3 px-3.5 py-1.5 rounded-full bg-[#123B2A]/70 border border-[#C7A45B]/40 backdrop-blur-md mb-6">
+            <div className="inline-flex items-center gap-2.5 sm:gap-3 px-3.5 py-1.5 rounded-full bg-[#123B2A]/70 border border-[#C7A45B]/40 backdrop-blur-md mb-4 sm:mb-6">
               <span className="w-2 h-2 rounded-full bg-[#C7A45B] animate-pulse" />
-              <span className="text-[11px] font-sans font-medium uppercase tracking-[0.28em] text-[#E9DCC5]">
+              <span className="text-[10px] sm:text-[11px] font-sans font-medium uppercase tracking-[0.25em] sm:tracking-[0.28em] text-[#E9DCC5]">
                 Estate Orthodox Tea
               </span>
             </div>
 
             {/* Main Headline */}
-            <h1 className="font-serif text-4xl sm:text-6xl md:text-7xl font-bold text-[#F7F1E5] tracking-tight leading-[1.08] mb-6 drop-shadow-md">
+            <h1 className="font-serif text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-[#F7F1E5] tracking-tight leading-[1.1] mb-4 sm:mb-6 drop-shadow-md">
               A Taste of Nature.
               <br />
               <span className="text-[#C7A45B] italic font-normal">A Legacy of Tea.</span>
             </h1>
 
             {/* Supporting Text */}
-            <p className="font-sans text-base sm:text-lg text-[#E9DCC5]/90 font-light leading-relaxed mb-8 max-w-xl drop-shadow">
+            <p className="font-sans text-sm sm:text-base md:text-lg text-[#E9DCC5]/90 font-light leading-relaxed mb-6 sm:mb-8 max-w-xl drop-shadow">
               Discover the richness of tea, crafted to bring nature closer to every cup. Handcrafted single-origin orthodox leaves celebrating health, serenity, and timeless craftsmanship.
             </p>
 
-            {/* CTAs */}
-            <div className="flex flex-wrap items-center gap-4">
+            {/* CTAs (Mobile Stacked & Touch-Friendly) */}
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 w-full sm:w-auto">
               <a
                 href="#collection"
-                className="px-8 py-3.5 rounded-full bg-[#C7A45B] hover:bg-[#E5C77A] text-[#09291E] font-sans text-xs font-bold uppercase tracking-[0.2em] transition-all duration-300 shadow-xl shadow-black/40 hover:scale-105"
+                className="w-full sm:w-auto text-center px-7 py-3.5 rounded-full bg-[#C7A45B] hover:bg-[#E5C77A] active:scale-95 text-[#09291E] font-sans text-xs font-bold uppercase tracking-[0.18em] transition-all duration-300 shadow-xl shadow-black/40"
               >
                 Explore Our Tea
               </a>
               <a
                 href="#story"
-                className="px-8 py-3.5 rounded-full bg-black/40 hover:bg-[#123B2A]/80 border border-[#F7F1E5]/40 text-[#F7F1E5] font-sans text-xs font-medium uppercase tracking-[0.2em] backdrop-blur-md transition-all duration-300 hover:border-[#C7A45B]"
+                className="w-full sm:w-auto text-center px-7 py-3.5 rounded-full bg-black/40 hover:bg-[#123B2A]/80 active:scale-95 border border-[#F7F1E5]/40 text-[#F7F1E5] font-sans text-xs font-medium uppercase tracking-[0.18em] backdrop-blur-md transition-all duration-300 hover:border-[#C7A45B]"
               >
                 Discover Our Story
               </a>

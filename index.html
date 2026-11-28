@@ -2,7 +2,7 @@
 <html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
   <title>Odisha Tea Corporation — The Healthy Life Style | Premium Orthodox Tea</title>
   
   <!-- SEO & Social Meta -->
@@ -56,9 +56,21 @@
   <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
 
   <style>
+    /* Mobile & Touch Optimizations */
+    html {
+      -webkit-text-size-adjust: 100%;
+      scroll-behavior: smooth;
+    }
+    * {
+      -webkit-tap-highlight-color: transparent;
+    }
+    button, a, input, select, textarea {
+      touch-action: manipulation;
+    }
+
     /* Custom Luxury Scrollbar */
     ::-webkit-scrollbar {
-      width: 8px;
+      width: 6px;
     }
     ::-webkit-scrollbar-track {
       background: #09291E;
@@ -77,7 +89,7 @@
     }
   </style>
 </head>
-<body class="bg-[#09291E] font-sans text-[#25251F] antialiased overflow-x-hidden">
+<body class="bg-[#09291E] font-sans text-[#25251F] antialiased overflow-x-hidden selection:bg-[#C7A45B] selection:text-[#09291E]">
 
   <!-- React Root Container -->
   <div id="root"></div>
@@ -132,16 +144,26 @@
       }
     ];
 
-    // --- SECTION 01: NAVIGATION BAR ---
+    // --- SECTION 01: NAVIGATION BAR (TOUCH-OPTIMIZED) ---
     function Navbar() {
       const [scrolled, setScrolled] = useState(false);
       const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
       useEffect(() => {
-        const handleScroll = () => setScrolled(window.scrollY > 60);
+        const handleScroll = () => setScrolled(window.scrollY > 40);
         window.addEventListener('scroll', handleScroll, { passive: true });
         return () => window.removeEventListener('scroll', handleScroll);
       }, []);
+
+      // Prevent background scrolling when mobile menu drawer is open
+      useEffect(() => {
+        if (mobileMenuOpen) {
+          document.body.style.overflow = 'hidden';
+        } else {
+          document.body.style.overflow = '';
+        }
+        return () => { document.body.style.overflow = ''; };
+      }, [mobileMenuOpen]);
 
       const navLinks = [
         { label: 'Home', href: '#hero' },
@@ -154,28 +176,28 @@
 
       return (
         <header
-          className={`fixed top-0 left-0 w-full z-50 transition-all duration-500 ${
+          className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${
             scrolled
               ? 'bg-[#09291E]/95 backdrop-blur-md shadow-2xl py-3 border-b border-[#C7A45B]/20'
-              : 'bg-gradient-to-b from-black/80 via-black/40 to-transparent py-5'
+              : 'bg-gradient-to-b from-black/85 via-black/40 to-transparent py-4 sm:py-5'
           }`}
         >
-          <div className="max-w-7xl mx-auto px-6 sm:px-8 flex items-center justify-between">
+          <div className="max-w-7xl mx-auto px-4 sm:px-8 flex items-center justify-between">
             {/* Logo Branding */}
-            <a href="#hero" className="flex items-center gap-3.5 group">
+            <a href="#hero" className="flex items-center gap-2.5 sm:gap-3.5 group">
               <img
                 src="images/otc-logo.png"
                 alt="Odisha Tea Corporation Official Logo"
-                className="w-12 h-12 object-contain drop-shadow-lg transition-transform duration-300 group-hover:scale-105"
+                className="w-10 h-10 sm:w-12 sm:h-12 object-contain drop-shadow-lg transition-transform duration-300 group-hover:scale-105"
               />
               <div className="flex flex-col">
-                <span className="font-serif text-lg sm:text-xl font-bold tracking-[0.2em] text-[#F7F1E5] uppercase leading-none">
+                <span className="font-serif text-base sm:text-xl font-bold tracking-[0.18em] sm:tracking-[0.2em] text-[#F7F1E5] uppercase leading-none">
                   Odisha Tea
                 </span>
-                <span className="font-serif text-xs font-semibold tracking-[0.35em] text-[#C7A45B] uppercase leading-tight mt-0.5">
+                <span className="font-serif text-[10px] sm:text-xs font-semibold tracking-[0.3em] sm:tracking-[0.35em] text-[#C7A45B] uppercase leading-tight mt-0.5">
                   Corporation
                 </span>
-                <span className="text-[9px] tracking-[0.25em] text-[#E9DCC5]/70 uppercase font-sans mt-0.5 hidden sm:block">
+                <span className="text-[8px] sm:text-[9px] tracking-[0.22em] text-[#E9DCC5]/70 uppercase font-sans mt-0.5 hidden sm:block">
                   The Healthy Life Style
                 </span>
               </div>
@@ -187,7 +209,7 @@
                 <a
                   key={link.label}
                   href={link.href}
-                  className="text-xs uppercase tracking-[0.2em] font-sans font-medium text-[#F7F1E5]/80 hover:text-[#C7A45B] transition-colors relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1px] after:bg-[#C7A45B] hover:after:w-full after:transition-all after:duration-300"
+                  className="text-xs uppercase tracking-[0.2em] font-sans font-medium text-[#F7F1E5]/85 hover:text-[#C7A45B] transition-colors relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1px] after:bg-[#C7A45B] hover:after:w-full after:transition-all after:duration-300"
                 >
                   {link.label}
                 </a>
@@ -195,18 +217,18 @@
             </nav>
 
             {/* CTA Button & Mobile Toggle */}
-            <div className="flex items-center gap-4">
+            <div className="flex items-center gap-3">
               <a
                 href="#collection"
-                className="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-[#C7A45B] bg-[#C7A45B]/10 hover:bg-[#C7A45B] text-[#F7F1E5] hover:text-[#09291E] text-xs font-sans font-semibold tracking-[0.15em] uppercase transition-all duration-300 hover:shadow-lg hover:shadow-[#C7A45B]/20"
+                className="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-[#C7A45B] bg-[#C7A45B]/10 hover:bg-[#C7A45B] text-[#F7F1E5] hover:text-[#09291E] text-xs font-sans font-semibold tracking-[0.15em] uppercase transition-all duration-300 hover:shadow-lg hover:shadow-[#C7A45B]/20 active:scale-95"
               >
                 <span>Explore Collection</span>
               </a>
 
-              {/* Mobile Hamburger Button */}
+              {/* Mobile Hamburger Button with large 44px tap target */}
               <button
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className="lg:hidden p-2 text-[#F7F1E5] hover:text-[#C7A45B] transition-colors"
+                className="lg:hidden w-11 h-11 flex items-center justify-center text-[#F7F1E5] hover:text-[#C7A45B] active:scale-95 transition-colors p-2"
                 aria-label="Toggle navigation menu"
               >
                 <div className="w-6 h-5 flex flex-col justify-between">
@@ -220,35 +242,45 @@
 
           {/* Mobile Drawer Menu */}
           <div
-            className={`lg:hidden fixed inset-0 top-[65px] bg-[#09291E]/98 backdrop-blur-xl transition-all duration-500 z-40 flex flex-col justify-between px-8 py-10 ${
+            className={`lg:hidden fixed inset-0 top-[60px] sm:top-[65px] bg-[#09291E]/98 backdrop-blur-2xl transition-all duration-300 z-40 flex flex-col justify-between px-6 sm:px-8 py-8 ${
               mobileMenuOpen ? 'opacity-100 pointer-events-auto translate-x-0' : 'opacity-0 pointer-events-none translate-x-full'
             }`}
           >
-            <div className="flex flex-col gap-6">
-              <div className="text-xs uppercase tracking-[0.3em] text-[#C7A45B] border-b border-[#C7A45B]/20 pb-3">
-                Menu Navigation
+            <div className="flex flex-col gap-5 overflow-y-auto max-h-[calc(100dvh-180px)] pr-2">
+              <div className="text-[11px] uppercase tracking-[0.3em] text-[#C7A45B] border-b border-[#C7A45B]/20 pb-3 flex items-center justify-between">
+                <span>Quick Navigation</span>
+                <span className="text-[10px] text-[#E9DCC5]/60 font-sans">Menu</span>
               </div>
               {navLinks.map((link) => (
                 <a
                   key={link.label}
                   href={link.href}
                   onClick={() => setMobileMenuOpen(false)}
-                  className="font-serif text-2xl text-[#F7F1E5] hover:text-[#C7A45B] transition-colors tracking-wide"
+                  className="font-serif text-2xl text-[#F7F1E5] hover:text-[#C7A45B] transition-colors tracking-wide py-1 active:scale-98"
                 >
                   {link.label}
                 </a>
               ))}
             </div>
 
-            <div className="pt-6 border-t border-[#C7A45B]/20 flex flex-col gap-4">
+            <div className="pt-5 border-t border-[#C7A45B]/20 flex flex-col gap-3">
               <a
                 href="#collection"
                 onClick={() => setMobileMenuOpen(false)}
-                className="w-full text-center py-3.5 rounded-full bg-[#C7A45B] text-[#09291E] font-sans text-xs font-bold tracking-[0.2em] uppercase hover:bg-[#E5C77A] transition-colors"
+                className="w-full text-center py-3.5 rounded-full bg-[#C7A45B] text-[#09291E] font-sans text-xs font-bold tracking-[0.2em] uppercase active:scale-95 transition-transform shadow-lg shadow-black/40"
               >
                 Explore Collection
               </a>
-              <p className="text-center text-[10px] uppercase tracking-[0.25em] text-[#E9DCC5]/60 font-sans">
+              <a
+                href="https://wa.me/?text=Hello%20Odisha%20Tea%20Corporation"
+                target="_blank"
+                rel="noreferrer"
+                className="w-full text-center py-3 rounded-full bg-[#25D366] text-white font-sans text-xs font-bold tracking-[0.15em] uppercase active:scale-95 transition-transform flex items-center justify-center gap-2"
+              >
+                <span>Chat On WhatsApp</span>
+                <span>↗</span>
+              </a>
+              <p className="text-center text-[10px] uppercase tracking-[0.25em] text-[#E9DCC5]/60 font-sans mt-1">
                 The Healthy Life Style
               </p>
             </div>
@@ -257,7 +289,7 @@
       );
     }
 
-    // --- SECTION 02: HERO SECTION WITH SCROLL ANIMATION ---
+    // --- SECTION 02: HERO SECTION WITH RESPONSIVE SCROLL ANIMATION ---
     function HeroSection() {
       const containerRef = useRef(null);
       const canvasRef = useRef(null);
@@ -348,7 +380,8 @@
       useEffect(() => {
         const handleResize = () => {
           if (!canvasRef.current) return;
-          const dpr = window.devicePixelRatio || 1;
+          // Clamp devicePixelRatio to max 2 for smooth 60fps on retina phones/tablets
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
           canvasRef.current.width = Math.round(window.innerWidth * dpr);
           canvasRef.current.height = Math.round(window.innerHeight * dpr);
           const ctx = canvasRef.current.getContext('2d');
@@ -361,7 +394,11 @@
 
         handleResize();
         window.addEventListener('resize', handleResize);
-        return () => window.removeEventListener('resize', handleResize);
+        window.addEventListener('orientationchange', handleResize);
+        return () => {
+          window.removeEventListener('resize', handleResize);
+          window.removeEventListener('orientationchange', handleResize);
+        };
       }, []);
 
       useEffect(() => {
@@ -429,8 +466,8 @@
       }, []);
 
       return (
-        <div ref={containerRef} id="hero" className="relative h-[380vh] w-full bg-[#09291E]">
-          <div className="sticky top-0 h-screen w-full overflow-hidden">
+        <div ref={containerRef} id="hero" className="relative h-[280vh] sm:h-[340vh] lg:h-[380vh] w-full bg-[#09291E]">
+          <div className="sticky top-0 h-screen h-[100dvh] w-full overflow-hidden">
             <canvas
               ref={canvasRef}
               className="absolute inset-0 w-full h-full object-cover z-0 pointer-events-none"
@@ -442,44 +479,44 @@
             {/* Stage 1 Editorial Headlines */}
             <div
               ref={textStage1Ref}
-              className="relative z-20 h-full max-w-7xl mx-auto px-6 sm:px-12 flex flex-col justify-center items-start transition-opacity duration-300 will-change-transform"
+              className="relative z-20 h-full max-w-7xl mx-auto px-5 sm:px-12 flex flex-col justify-center items-start transition-opacity duration-300 will-change-transform"
             >
               <div className="max-w-2xl pt-16 sm:pt-0">
-                <div className="inline-flex items-center gap-3 px-3.5 py-1.5 rounded-full bg-[#123B2A]/70 border border-[#C7A45B]/40 backdrop-blur-md mb-6">
+                <div className="inline-flex items-center gap-2.5 px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full bg-[#123B2A]/80 border border-[#C7A45B]/40 backdrop-blur-md mb-4 sm:mb-6 shadow-lg">
                   <span className="w-2 h-2 rounded-full bg-[#C7A45B] animate-pulse" />
-                  <span className="text-[11px] font-sans font-medium uppercase tracking-[0.28em] text-[#E9DCC5]">
+                  <span className="text-[10px] sm:text-[11px] font-sans font-medium uppercase tracking-[0.25em] text-[#E9DCC5]">
                     Estate Orthodox Tea
                   </span>
                 </div>
 
-                <h1 className="font-serif text-4xl sm:text-6xl md:text-7xl font-bold text-[#F7F1E5] tracking-tight leading-[1.08] mb-6 drop-shadow-md">
+                <h1 className="font-serif text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-[#F7F1E5] tracking-tight leading-[1.1] mb-4 sm:mb-6 drop-shadow-lg">
                   A Taste of Nature.
                   <br />
                   <span className="text-[#C7A45B] italic font-normal">A Legacy of Tea.</span>
                 </h1>
 
-                <p className="font-sans text-base sm:text-lg text-[#E9DCC5]/90 font-light leading-relaxed mb-8 max-w-xl drop-shadow">
+                <p className="font-sans text-sm sm:text-base lg:text-lg text-[#E9DCC5]/90 font-light leading-relaxed mb-6 sm:mb-8 max-w-xl drop-shadow">
                   Discover the richness of tea, crafted to bring nature closer to every cup. Handcrafted single-origin orthodox leaves celebrating health, serenity, and timeless craftsmanship.
                 </p>
 
-                <div className="flex flex-wrap items-center gap-4">
+                <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 w-full sm:w-auto">
                   <a
                     href="#collection"
-                    className="px-8 py-3.5 rounded-full bg-[#C7A45B] hover:bg-[#E5C77A] text-[#09291E] font-sans text-xs font-bold uppercase tracking-[0.2em] transition-all duration-300 shadow-xl shadow-black/40 hover:scale-105"
+                    className="w-full sm:w-auto text-center px-7 py-3.5 rounded-full bg-[#C7A45B] hover:bg-[#E5C77A] text-[#09291E] font-sans text-xs font-bold uppercase tracking-[0.2em] transition-all duration-300 shadow-xl shadow-black/40 active:scale-95"
                   >
                     Explore Our Tea
                   </a>
                   <a
                     href="#story"
-                    className="px-8 py-3.5 rounded-full bg-black/40 hover:bg-[#123B2A]/80 border border-[#F7F1E5]/40 text-[#F7F1E5] font-sans text-xs font-medium uppercase tracking-[0.2em] backdrop-blur-md transition-all duration-300 hover:border-[#C7A45B]"
+                    className="w-full sm:w-auto text-center px-7 py-3.5 rounded-full bg-black/50 hover:bg-[#123B2A]/80 border border-[#F7F1E5]/40 text-[#F7F1E5] font-sans text-xs font-medium uppercase tracking-[0.2em] backdrop-blur-md transition-all duration-300 active:scale-95"
                   >
                     Discover Our Story
                   </a>
                 </div>
               </div>
 
-              <div className="absolute bottom-8 left-6 sm:left-12 flex items-center gap-3 text-xs tracking-[0.25em] text-[#E9DCC5]/70 uppercase font-sans">
-                <span className="w-5 h-8 rounded-full border border-[#C7A45B]/50 flex items-start justify-center p-1">
+              <div className="absolute bottom-6 sm:bottom-8 left-5 sm:left-12 flex items-center gap-2.5 text-[11px] sm:text-xs tracking-[0.25em] text-[#E9DCC5]/70 uppercase font-sans">
+                <span className="w-4 h-7 sm:w-5 sm:h-8 rounded-full border border-[#C7A45B]/50 flex items-start justify-center p-1">
                   <span className="w-1 h-2 rounded-full bg-[#C7A45B] animate-bounce" />
                 </span>
                 <span>Scroll to Immerse</span>
@@ -489,21 +526,21 @@
             {/* Stage 3 & 4 Overlay Floating Badges */}
             <div
               ref={textStage3Ref}
-              className="absolute z-20 inset-0 pointer-events-none flex flex-col justify-end pb-24 items-center opacity-0 transition-opacity duration-300"
+              className="absolute z-20 inset-0 pointer-events-none flex flex-col justify-end pb-20 sm:pb-24 items-center opacity-0 transition-opacity duration-300"
             >
-              <div className="flex flex-wrap items-center justify-center gap-4 max-w-3xl px-6">
-                <div className="px-5 py-2.5 rounded-full bg-[#09291E]/80 border border-[#C7A45B]/50 backdrop-blur-md text-center">
-                  <span className="text-xs font-serif tracking-[0.2em] text-[#F7F1E5] font-semibold uppercase">
+              <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-4 max-w-3xl px-4 sm:px-6">
+                <div className="px-3.5 py-1.5 sm:px-5 sm:py-2.5 rounded-full bg-[#09291E]/90 border border-[#C7A45B]/50 backdrop-blur-md text-center shadow-lg">
+                  <span className="text-[10px] sm:text-xs font-serif tracking-[0.15em] sm:tracking-[0.2em] text-[#F7F1E5] font-semibold uppercase">
                     100% Whole Orthodox Leaf
                   </span>
                 </div>
-                <div className="px-5 py-2.5 rounded-full bg-[#09291E]/80 border border-[#C7A45B]/50 backdrop-blur-md text-center">
-                  <span className="text-xs font-serif tracking-[0.2em] text-[#C7A45B] font-semibold uppercase">
+                <div className="px-3.5 py-1.5 sm:px-5 sm:py-2.5 rounded-full bg-[#09291E]/90 border border-[#C7A45B]/50 backdrop-blur-md text-center shadow-lg">
+                  <span className="text-[10px] sm:text-xs font-serif tracking-[0.15em] sm:tracking-[0.2em] text-[#C7A45B] font-semibold uppercase">
                     High Elevation Misty Estates
                   </span>
                 </div>
-                <div className="px-5 py-2.5 rounded-full bg-[#09291E]/80 border border-[#C7A45B]/50 backdrop-blur-md text-center">
-                  <span className="text-xs font-serif tracking-[0.2em] text-[#F7F1E5] font-semibold uppercase">
+                <div className="px-3.5 py-1.5 sm:px-5 sm:py-2.5 rounded-full bg-[#09291E]/90 border border-[#C7A45B]/50 backdrop-blur-md text-center shadow-lg">
+                  <span className="text-[10px] sm:text-xs font-serif tracking-[0.15em] sm:tracking-[0.2em] text-[#F7F1E5] font-semibold uppercase">
                     Natural Muscatel Aroma
                   </span>
                 </div>
@@ -512,9 +549,9 @@
 
             {/* Frame Preloader Indicator */}
             {!isPreloaded && (
-              <div className="absolute bottom-6 right-6 z-30 flex items-center gap-3 px-4 py-2 rounded-full bg-black/60 backdrop-blur-md border border-[#C7A45B]/30 text-[11px] font-sans tracking-widest text-[#E9DCC5]">
+              <div className="absolute bottom-5 right-5 z-30 flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-black/70 backdrop-blur-md border border-[#C7A45B]/30 text-[10px] sm:text-[11px] font-sans tracking-widest text-[#E9DCC5]">
                 <div className="w-3 h-3 rounded-full border-2 border-[#C7A45B] border-t-transparent animate-spin" />
-                <span>Caching Frames {loadingProgress}%</span>
+                <span>Caching {loadingProgress}%</span>
               </div>
             )}
           </div>
@@ -522,31 +559,31 @@
       );
     }
 
-    // --- SECTION 03: BRAND INTRODUCTION ---
+    // --- SECTION 03: BRAND INTRODUCTION (RESPONSIVE EDITORIAL) ---
     function BrandIntro() {
       return (
-        <section id="about" className="py-24 sm:py-32 bg-[#F7F1E5] text-[#25251F] relative overflow-hidden">
-          <div className="max-w-7xl mx-auto px-6 sm:px-12">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+        <section id="about" className="py-16 sm:py-24 lg:py-32 bg-[#F7F1E5] text-[#25251F] relative overflow-hidden">
+          <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
               
               <div className="lg:col-span-6 relative">
                 <div className="relative z-10 rounded-2xl overflow-hidden shadow-2xl border border-[#C7A45B]/30 group">
                   <img
                     src="images/tea-plantation.jpg"
                     alt="High altitude tea garden landscape"
-                    className="w-full h-[420px] object-cover transition-transform duration-700 group-hover:scale-105"
+                    className="w-full h-[280px] sm:h-[420px] object-cover transition-transform duration-700 group-hover:scale-105"
                     loading="lazy"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
-                  <div className="absolute bottom-6 left-6 text-white">
-                    <span className="text-[10px] uppercase tracking-[0.25em] text-[#E5C77A] font-sans font-semibold">
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+                  <div className="absolute bottom-4 sm:bottom-6 left-4 sm:left-6 text-white pr-4">
+                    <span className="text-[9px] sm:text-[10px] uppercase tracking-[0.25em] text-[#E5C77A] font-sans font-semibold">
                       Estate Landscape
                     </span>
-                    <p className="font-serif text-lg font-medium">Misty mountain slopes & fertile soils</p>
+                    <p className="font-serif text-base sm:text-lg font-medium">Misty mountain slopes & fertile soils</p>
                   </div>
                 </div>
 
-                <div className="hidden sm:block absolute -bottom-10 -right-6 w-56 h-64 rounded-xl overflow-hidden shadow-2xl border-4 border-[#F7F1E5] z-20 group">
+                <div className="hidden sm:block absolute -bottom-8 -right-4 w-48 sm:w-56 h-56 sm:h-64 rounded-xl overflow-hidden shadow-2xl border-4 border-[#F7F1E5] z-20 group">
                   <img
                     src="images/fresh-tea-leaves.jpg"
                     alt="Two leaves and a bud with morning dew"
@@ -558,35 +595,35 @@
               </div>
 
               <div className="lg:col-span-6 flex flex-col justify-center">
-                <div className="inline-flex items-center gap-2 mb-4">
+                <div className="inline-flex items-center gap-2 mb-3 sm:mb-4">
                   <span className="w-8 h-[1px] bg-[#C7A45B]" />
-                  <span className="text-xs uppercase tracking-[0.3em] text-[#123B2A] font-sans font-bold">
+                  <span className="text-[11px] sm:text-xs uppercase tracking-[0.3em] text-[#123B2A] font-sans font-bold">
                     Brand Philosophy
                   </span>
                 </div>
 
-                <h2 className="font-serif text-3xl sm:text-5xl font-bold text-[#123B2A] leading-tight mb-6">
+                <h2 className="font-serif text-2xl sm:text-4xl lg:text-5xl font-bold text-[#123B2A] leading-tight mb-4 sm:mb-6">
                   More Than Just Tea.
                   <br />
                   <span className="italic font-normal text-[#C7A45B]">It's an Experience.</span>
                 </h2>
 
-                <p className="font-sans text-base text-[#25251F]/85 leading-relaxed mb-6 font-light">
+                <p className="font-sans text-sm sm:text-base text-[#25251F]/85 leading-relaxed mb-4 sm:mb-6 font-light">
                   At <strong className="font-semibold text-[#123B2A]">Odisha Tea Corporation</strong>, we believe that true tea is not merely a refreshment—it is an art form, a serene morning contemplation, and a testament to nature's quiet generosity.
                 </p>
 
-                <p className="font-sans text-sm sm:text-base text-[#25251F]/80 leading-relaxed mb-8 font-light">
+                <p className="font-sans text-xs sm:text-base text-[#25251F]/80 leading-relaxed mb-6 sm:mb-8 font-light">
                   Guided by our motto, <em className="text-[#123B2A] font-serif font-semibold">"The Healthy Life Style"</em>, we present authentic, unadulterated whole-leaf tea that preserves the intrinsic volatile oils, natural antioxidants, and fragrant muscatel notes gifted by sun, rain, and mist.
                 </p>
 
-                <div className="grid grid-cols-2 gap-4 sm:gap-6 mb-8 pt-4 border-t border-[#C7A45B]/30">
+                <div className="grid grid-cols-2 gap-3 sm:gap-6 mb-6 sm:mb-8 pt-4 border-t border-[#C7A45B]/30">
                   <div className="flex flex-col">
-                    <span className="font-serif text-2xl font-bold text-[#123B2A]">Orthodox</span>
-                    <span className="text-xs font-sans text-[#25251F]/70 tracking-wide mt-1">Whole leaf craftsmanship without dust</span>
+                    <span className="font-serif text-xl sm:text-2xl font-bold text-[#123B2A]">Orthodox</span>
+                    <span className="text-[11px] sm:text-xs font-sans text-[#25251F]/70 tracking-wide mt-1">Whole leaf craftsmanship</span>
                   </div>
                   <div className="flex flex-col">
-                    <span className="font-serif text-2xl font-bold text-[#C7A45B]">Natural</span>
-                    <span className="text-xs font-sans text-[#25251F]/70 tracking-wide mt-1">Preserving natural antioxidants & aroma</span>
+                    <span className="font-serif text-xl sm:text-2xl font-bold text-[#C7A45B]">Natural</span>
+                    <span className="text-[11px] sm:text-xs font-sans text-[#25251F]/70 tracking-wide mt-1">Pure antioxidants & aroma</span>
                   </div>
                 </div>
 
@@ -607,7 +644,7 @@
       );
     }
 
-    // --- SECTION 04: OUR TEA COLLECTION ---
+    // --- SECTION 04: OUR TEA COLLECTION (TOUCH-FRIENDLY CARDS) ---
     function TeaCollection({ onSelectProduct }) {
       const handleWhatsApp = (productName) => {
         const text = encodeURIComponent(`Hello Odisha Tea Corporation, I would like to enquire about purchasing ${productName}. Please share availability and details.`);
@@ -615,40 +652,40 @@
       };
 
       return (
-        <section id="collection" className="py-24 sm:py-32 bg-[#FAF7F2] text-[#25251F] relative">
-          <div className="max-w-7xl mx-auto px-6 sm:px-12">
+        <section id="collection" className="py-16 sm:py-24 lg:py-32 bg-[#FAF7F2] text-[#25251F] relative">
+          <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
             
-            <div className="text-center max-w-2xl mx-auto mb-16 sm:mb-20">
+            <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-20">
               <div className="inline-flex items-center gap-2 mb-3">
                 <span className="w-6 h-[1px] bg-[#C7A45B]" />
-                <span className="text-xs uppercase tracking-[0.3em] text-[#123B2A] font-sans font-bold">
+                <span className="text-[11px] sm:text-xs uppercase tracking-[0.3em] text-[#123B2A] font-sans font-bold">
                   Pure Curations
                 </span>
                 <span className="w-6 h-[1px] bg-[#C7A45B]" />
               </div>
-              <h2 className="font-serif text-3xl sm:text-5xl font-bold text-[#123B2A] tracking-tight mb-4">
+              <h2 className="font-serif text-2xl sm:text-4xl lg:text-5xl font-bold text-[#123B2A] tracking-tight mb-3 sm:mb-4">
                 Discover Our Tea Collection
               </h2>
-              <p className="font-serif italic text-lg sm:text-xl text-[#C7A45B]">
+              <p className="font-serif italic text-base sm:text-xl text-[#C7A45B]">
                 Find your perfect cup.
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12 max-w-5xl mx-auto">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 lg:gap-12 max-w-5xl mx-auto">
               {PRODUCTS.map((product) => (
                 <div
                   key={product.id}
                   className="bg-white rounded-2xl overflow-hidden shadow-lg border border-[#C7A45B]/20 flex flex-col justify-between transition-all duration-500 hover:shadow-2xl hover:border-[#C7A45B] group"
                 >
-                  <div className="relative bg-gradient-to-b from-[#F7F1E5] to-[#E9DCC5]/40 p-8 sm:p-12 flex items-center justify-center min-h-[360px] overflow-hidden">
-                    <div className="absolute top-5 left-5 z-10">
-                      <span className="px-3.5 py-1.5 rounded-full bg-[#123B2A] text-[#E5C77A] text-[10px] font-sans font-semibold uppercase tracking-[0.2em] shadow-sm">
+                  <div className="relative bg-gradient-to-b from-[#F7F1E5] to-[#E9DCC5]/40 p-6 sm:p-10 flex items-center justify-center min-h-[260px] sm:min-h-[360px] overflow-hidden">
+                    <div className="absolute top-4 left-4 z-10">
+                      <span className="px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full bg-[#123B2A] text-[#E5C77A] text-[9px] sm:text-[10px] font-sans font-semibold uppercase tracking-[0.2em] shadow-sm">
                         {product.badge}
                       </span>
                     </div>
 
-                    <div className="absolute top-5 right-5 z-10">
-                      <span className="text-[11px] font-sans font-medium text-[#25251F]/70 tracking-wider">
+                    <div className="absolute top-4 right-4 z-10">
+                      <span className="text-[10px] sm:text-[11px] font-sans font-medium text-[#25251F]/70 tracking-wider bg-white/70 backdrop-blur-sm px-2.5 py-1 rounded-full">
                         {product.weight}
                       </span>
                     </div>
@@ -656,28 +693,28 @@
                     <img
                       src={product.image}
                       alt={product.name}
-                      className="max-h-[280px] w-auto object-contain transition-transform duration-700 group-hover:scale-105 drop-shadow-xl"
+                      className="max-h-[220px] sm:max-h-[280px] w-auto object-contain transition-transform duration-700 group-hover:scale-105 drop-shadow-xl"
                       loading="lazy"
                     />
                   </div>
 
-                  <div className="p-8 sm:p-10 flex flex-col flex-1 justify-between bg-white">
+                  <div className="p-6 sm:p-8 lg:p-10 flex flex-col flex-1 justify-between bg-white">
                     <div>
-                      <div className="text-[11px] font-sans uppercase tracking-[0.25em] text-[#C7A45B] font-semibold mb-1">
+                      <div className="text-[10px] sm:text-[11px] font-sans uppercase tracking-[0.25em] text-[#C7A45B] font-semibold mb-1">
                         {product.subtitle}
                       </div>
-                      <h3 className="font-serif text-2xl sm:text-3xl font-bold text-[#123B2A] mb-3">
+                      <h3 className="font-serif text-2xl sm:text-3xl font-bold text-[#123B2A] mb-2 sm:mb-3">
                         {product.name}
                       </h3>
-                      <p className="font-sans text-sm text-[#25251F]/80 leading-relaxed font-light mb-6">
+                      <p className="font-sans text-xs sm:text-sm text-[#25251F]/80 leading-relaxed font-light mb-5 sm:mb-6">
                         {product.description}
                       </p>
 
-                      <div className="flex flex-wrap gap-2 mb-8">
+                      <div className="flex flex-wrap gap-1.5 sm:gap-2 mb-6 sm:mb-8">
                         {product.tastingNotes.map((note) => (
                           <span
                             key={note}
-                            className="px-3 py-1 rounded-full bg-[#F7F1E5] text-[#123B2A] text-[11px] font-sans font-medium border border-[#C7A45B]/30"
+                            className="px-2.5 py-1 sm:px-3 sm:py-1 rounded-full bg-[#F7F1E5] text-[#123B2A] text-[10px] sm:text-[11px] font-sans font-medium border border-[#C7A45B]/30"
                           >
                             {note}
                           </span>
@@ -685,17 +722,17 @@
                       </div>
                     </div>
 
-                    <div className="grid grid-cols-2 gap-3 pt-6 border-t border-[#C7A45B]/20">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-5 sm:pt-6 border-t border-[#C7A45B]/20">
                       <button
                         onClick={() => onSelectProduct(product)}
-                        className="py-3 px-4 rounded-full border border-[#123B2A] text-[#123B2A] hover:bg-[#123B2A] hover:text-[#F7F1E5] text-xs font-sans font-bold uppercase tracking-[0.15em] transition-all duration-300 text-center"
+                        className="w-full py-3.5 px-4 rounded-full border border-[#123B2A] text-[#123B2A] hover:bg-[#123B2A] hover:text-[#F7F1E5] active:scale-95 text-xs font-sans font-bold uppercase tracking-[0.15em] transition-all text-center"
                       >
                         View Details
                       </button>
 
                       <button
                         onClick={() => handleWhatsApp(product.name)}
-                        className="py-3 px-4 rounded-full bg-[#123B2A] hover:bg-[#09291E] text-[#F7F1E5] text-xs font-sans font-bold uppercase tracking-[0.15em] transition-all duration-300 text-center flex items-center justify-center gap-2 group/btn shadow-md shadow-[#123B2A]/20"
+                        className="w-full py-3.5 px-4 rounded-full bg-[#123B2A] hover:bg-[#09291E] active:scale-95 text-[#F7F1E5] text-xs font-sans font-bold uppercase tracking-[0.15em] transition-all text-center flex items-center justify-center gap-2 group/btn shadow-md shadow-[#123B2A]/20"
                       >
                         <span>WhatsApp</span>
                         <span className="text-[#E5C77A] group-hover/btn:translate-x-0.5 transition-transform">→</span>
@@ -707,7 +744,7 @@
               ))}
             </div>
 
-            <div className="mt-12 text-center text-xs font-sans text-[#25251F]/60 tracking-wider">
+            <div className="mt-8 sm:mt-12 text-center text-[11px] sm:text-xs font-sans text-[#25251F]/60 tracking-wider">
               * Packaged under rigorous hygiene protocols to ensure pristine freshness in every shipment.
             </div>
 
@@ -716,7 +753,7 @@
       );
     }
 
-    // --- SECTION 05: FROM GARDEN TO YOUR CUP ---
+    // --- SECTION 05: FROM GARDEN TO YOUR CUP (RESPONSIVE TIMELINE) ---
     function GardenToCup() {
       const stages = [
         {
@@ -750,36 +787,37 @@
       ];
 
       return (
-        <section id="process" className="py-24 sm:py-32 bg-[#123B2A] text-[#F7F1E5] relative overflow-hidden">
-          <div className="max-w-7xl mx-auto px-6 sm:px-12 relative z-10">
+        <section id="process" className="py-16 sm:py-24 lg:py-32 bg-[#123B2A] text-[#F7F1E5] relative overflow-hidden">
+          <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 relative z-10">
             
-            <div className="text-center max-w-2xl mx-auto mb-16 sm:mb-24">
+            <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-20">
               <div className="inline-flex items-center gap-2 mb-3">
                 <span className="w-8 h-[1px] bg-[#C7A45B]" />
-                <span className="text-xs uppercase tracking-[0.3em] text-[#C7A45B] font-sans font-bold">
+                <span className="text-[11px] sm:text-xs uppercase tracking-[0.3em] text-[#C7A45B] font-sans font-bold">
                   The Journey
                 </span>
                 <span className="w-8 h-[1px] bg-[#C7A45B]" />
               </div>
-              <h2 className="font-serif text-3xl sm:text-5xl font-bold text-[#F7F1E5] tracking-tight mb-4">
+              <h2 className="font-serif text-2xl sm:text-4xl lg:text-5xl font-bold text-[#F7F1E5] tracking-tight mb-3 sm:mb-4">
                 From Nature to Your Cup
               </h2>
-              <p className="font-sans text-sm sm:text-base text-[#E9DCC5]/80 font-light max-w-lg mx-auto">
+              <p className="font-sans text-xs sm:text-base text-[#E9DCC5]/80 font-light max-w-lg mx-auto">
                 Honoring traditional tea wisdom across every step of transformation from mist-covered slopes to your cup.
               </p>
             </div>
 
             <div className="relative">
+              {/* Desktop Horizontal Line */}
               <div className="hidden lg:block absolute top-[110px] left-[10%] right-[10%] h-[1px] bg-gradient-to-r from-transparent via-[#C7A45B]/60 to-transparent z-0" />
 
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-6 relative z-10">
                 {stages.map((stage) => (
-                  <div key={stage.num} className="flex flex-col items-center text-center group">
-                    <div className="w-14 h-14 rounded-full bg-[#09291E] border-2 border-[#C7A45B] flex items-center justify-center font-serif text-lg font-bold text-[#E5C77A] shadow-xl shadow-black/40 mb-6 group-hover:scale-110 group-hover:border-[#E5C77A] transition-all duration-300">
+                  <div key={stage.num} className="flex flex-col items-center text-center group bg-[#09291E]/40 sm:bg-transparent p-5 sm:p-0 rounded-2xl border border-[#C7A45B]/20 sm:border-none">
+                    <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#09291E] border-2 border-[#C7A45B] flex items-center justify-center font-serif text-base sm:text-lg font-bold text-[#E5C77A] shadow-xl shadow-black/40 mb-4 sm:mb-6 group-hover:scale-110 group-hover:border-[#E5C77A] transition-all duration-300">
                       {stage.num}
                     </div>
 
-                    <div className="w-full h-44 rounded-xl overflow-hidden mb-6 border border-[#C7A45B]/30 shadow-lg relative">
+                    <div className="w-full h-40 sm:h-44 rounded-xl overflow-hidden mb-4 sm:mb-6 border border-[#C7A45B]/30 shadow-lg relative">
                       <img
                         src={stage.image}
                         alt={stage.title}
@@ -792,7 +830,7 @@
                     <div className="text-[10px] uppercase tracking-[0.25em] text-[#C7A45B] font-sans font-semibold mb-1">
                       {stage.subtitle}
                     </div>
-                    <h3 className="font-serif text-xl font-bold text-[#F7F1E5] mb-3">
+                    <h3 className="font-serif text-lg sm:text-xl font-bold text-[#F7F1E5] mb-2 sm:mb-3">
                       {stage.title}
                     </h3>
                     <p className="font-sans text-xs sm:text-sm text-[#E9DCC5]/80 font-light leading-relaxed">
@@ -808,7 +846,7 @@
       );
     }
 
-    // --- SECTION 06: WHY CHOOSE US (ELEGANT LINE ICONS) ---
+    // --- SECTION 06: WHY CHOOSE US (TABLET 2x2 & MOBILE 1x1 GRID) ---
     function WhyChooseUs() {
       const features = [
         {
@@ -816,7 +854,7 @@
           kicker: 'Whole Leaf Purity',
           description: 'We prioritize orthodox whole-leaf grade harvests, rejecting industrial tea sweepings, chemical additives, and artificial flavoring agents.',
           icon: (
-            <svg className="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
+            <svg className="w-6 h-6 sm:w-7 sm:h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
               <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
               <path d="M9 12l2 2 4-4" />
             </svg>
@@ -827,7 +865,7 @@
           kicker: 'Sensory Balance',
           description: 'Complex muscatel bouquets, gentle floral aromas, and smooth mouthfeel designed to elevate daily morning and afternoon teatime into meditative moments.',
           icon: (
-            <svg className="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
+            <svg className="w-6 h-6 sm:w-7 sm:h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
               <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
             </svg>
           )
@@ -837,7 +875,7 @@
           kicker: 'The Healthy Life Style',
           description: 'Built on the belief that everyday wellbeing begins with clean hydration. Rich in naturally occurring polyphenols, catechins, and clean vigor.',
           icon: (
-            <svg className="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
+            <svg className="w-6 h-6 sm:w-7 sm:h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
               <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
               <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
             </svg>
@@ -848,7 +886,7 @@
           kicker: 'Artisanal Care',
           description: 'Driven by deep respect for the growers, pluckers, and centuries-old orthodox tea rituals that protect regional heritage for future generations.',
           icon: (
-            <svg className="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
+            <svg className="w-6 h-6 sm:w-7 sm:h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
               <path d="M18 8h1a4 4 0 0 1 0 8h-1" />
               <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z" />
               <line x1="6" y1="1" x2="6" y2="4" />
@@ -860,39 +898,39 @@
       ];
 
       return (
-        <section className="py-24 sm:py-32 bg-[#F7F1E5] text-[#25251F] relative">
-          <div className="max-w-7xl mx-auto px-6 sm:px-12">
+        <section className="py-16 sm:py-24 lg:py-32 bg-[#F7F1E5] text-[#25251F] relative">
+          <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
             
-            <div className="text-center max-w-2xl mx-auto mb-16 sm:mb-20">
+            <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-20">
               <div className="inline-flex items-center gap-2 mb-3">
                 <span className="w-8 h-[1px] bg-[#C7A45B]" />
-                <span className="text-xs uppercase tracking-[0.3em] text-[#123B2A] font-sans font-bold">
+                <span className="text-[11px] sm:text-xs uppercase tracking-[0.3em] text-[#123B2A] font-sans font-bold">
                   Commitment to Excellence
                 </span>
                 <span className="w-8 h-[1px] bg-[#C7A45B]" />
               </div>
-              <h2 className="font-serif text-3xl sm:text-5xl font-bold text-[#123B2A] tracking-tight mb-4">
+              <h2 className="font-serif text-2xl sm:text-4xl lg:text-5xl font-bold text-[#123B2A] tracking-tight mb-3 sm:mb-4">
                 Experience the Difference
               </h2>
-              <p className="font-sans text-sm sm:text-base text-[#25251F]/70 font-light">
+              <p className="font-sans text-xs sm:text-base text-[#25251F]/70 font-light">
                 Why connoisseurs and everyday tea drinkers trust Odisha Tea Corporation.
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 lg:gap-8">
               {features.map((item) => (
                 <div
                   key={item.title}
-                  className="bg-white p-8 rounded-2xl border border-[#C7A45B]/20 shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-y-1 group flex flex-col justify-between"
+                  className="bg-white p-6 sm:p-8 rounded-2xl border border-[#C7A45B]/20 shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-y-1 group flex flex-col justify-between"
                 >
                   <div>
-                    <div className="w-14 h-14 rounded-xl bg-[#F7F1E5] text-[#123B2A] border border-[#C7A45B]/30 flex items-center justify-center mb-6 group-hover:bg-[#123B2A] group-hover:text-[#E5C77A] group-hover:border-[#123B2A] transition-colors duration-300 shadow-sm">
+                    <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-[#F7F1E5] text-[#123B2A] border border-[#C7A45B]/30 flex items-center justify-center mb-5 sm:mb-6 group-hover:bg-[#123B2A] group-hover:text-[#E5C77A] group-hover:border-[#123B2A] transition-colors duration-300 shadow-sm">
                       {item.icon}
                     </div>
                     <div className="text-[10px] uppercase tracking-[0.25em] text-[#C7A45B] font-sans font-semibold mb-1">
                       {item.kicker}
                     </div>
-                    <h3 className="font-serif text-xl font-bold text-[#123B2A] mb-3">
+                    <h3 className="font-serif text-lg sm:text-xl font-bold text-[#123B2A] mb-2 sm:mb-3">
                       {item.title}
                     </h3>
                     <p className="font-sans text-xs sm:text-sm text-[#25251F]/75 font-light leading-relaxed">
@@ -900,7 +938,7 @@
                     </p>
                   </div>
 
-                  <div className="mt-6 pt-4 border-t border-[#F7F1E5] flex items-center justify-between text-[11px] font-sans font-semibold text-[#123B2A] uppercase tracking-wider">
+                  <div className="mt-5 sm:mt-6 pt-4 border-t border-[#F7F1E5] flex items-center justify-between text-[10px] sm:text-[11px] font-sans font-semibold text-[#123B2A] uppercase tracking-wider">
                     <span>Verified Standard</span>
                     <span className="text-[#C7A45B]">✓</span>
                   </div>
@@ -913,7 +951,7 @@
       );
     }
 
-    // --- SECTION 07: THE ART OF BREWING ---
+    // --- SECTION 07: THE ART OF BREWING (TOUCH TIMER) ---
     function ArtOfBrewing() {
       const [timerSeconds, setTimerSeconds] = useState(null);
       const [timerRunning, setTimerRunning] = useState(false);
@@ -969,52 +1007,52 @@
       ];
 
       return (
-        <section className="py-24 sm:py-32 bg-[#E9DCC5] text-[#25251F] relative overflow-hidden">
-          <div className="max-w-7xl mx-auto px-6 sm:px-12">
+        <section className="py-16 sm:py-24 lg:py-32 bg-[#E9DCC5] text-[#25251F] relative overflow-hidden">
+          <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
             
-            <div className="text-center max-w-2xl mx-auto mb-16 sm:mb-20">
+            <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-20">
               <div className="inline-flex items-center gap-2 mb-3">
                 <span className="w-8 h-[1px] bg-[#123B2A]" />
-                <span className="text-xs uppercase tracking-[0.3em] text-[#123B2A] font-sans font-bold">
+                <span className="text-[11px] sm:text-xs uppercase tracking-[0.3em] text-[#123B2A] font-sans font-bold">
                   Brewing Ritual
                 </span>
                 <span className="w-8 h-[1px] bg-[#123B2A]" />
               </div>
-              <h2 className="font-serif text-3xl sm:text-5xl font-bold text-[#123B2A] tracking-tight mb-4">
+              <h2 className="font-serif text-2xl sm:text-4xl lg:text-5xl font-bold text-[#123B2A] tracking-tight mb-3 sm:mb-4">
                 Make Every Cup Special
               </h2>
-              <p className="font-sans text-sm sm:text-base text-[#25251F]/80 font-light">
+              <p className="font-sans text-xs sm:text-base text-[#25251F]/80 font-light">
                 A meditative guide to drawing out the delicate muscatel nuances of whole orthodox leaves.
               </p>
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-center">
               
               <div className="lg:col-span-5 relative">
                 <div className="rounded-2xl overflow-hidden shadow-2xl border-2 border-[#C7A45B]/40 group relative">
                   <img
                     src="images/tea-cup.jpg"
                     alt="Steaming transparent glass teacup with amber tea on wooden table"
-                    className="w-full h-[460px] object-cover transition-transform duration-700 group-hover:scale-105"
+                    className="w-full h-[260px] sm:h-[420px] lg:h-[460px] object-cover transition-transform duration-700 group-hover:scale-105"
                     loading="lazy"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
-                  <div className="absolute bottom-6 left-6 right-6 text-white">
-                    <span className="text-[10px] uppercase tracking-[0.25em] text-[#E5C77A] font-sans font-bold">
+                  <div className="absolute bottom-4 sm:bottom-6 left-4 sm:left-6 right-4 sm:right-6 text-white">
+                    <span className="text-[9px] sm:text-[10px] uppercase tracking-[0.25em] text-[#E5C77A] font-sans font-bold">
                       Amber Liquor
                     </span>
-                    <p className="font-serif text-lg font-medium">Clear, fragrant, and vibrant liquor</p>
+                    <p className="font-serif text-base sm:text-lg font-medium">Clear, fragrant, and vibrant liquor</p>
                   </div>
                 </div>
 
                 {/* Interactive Steeping Timer Widget */}
-                <div className="mt-6 bg-white/90 backdrop-blur-md p-6 rounded-2xl border border-[#C7A45B]/30 shadow-xl">
-                  <div className="flex items-center justify-between mb-4">
-                    <span className="text-xs font-sans font-bold uppercase tracking-[0.2em] text-[#123B2A]">
-                      Interactive Steeping Timer
+                <div className="mt-5 sm:mt-6 bg-white/95 backdrop-blur-md p-5 sm:p-6 rounded-2xl border border-[#C7A45B]/30 shadow-xl">
+                  <div className="flex items-center justify-between mb-3.5">
+                    <span className="text-[11px] sm:text-xs font-sans font-bold uppercase tracking-[0.18em] text-[#123B2A]">
+                      Steeping Countdown
                     </span>
                     {timerSeconds !== null && (
-                      <span className="font-serif text-xl font-bold text-[#7A2222]">
+                      <span className="font-serif text-lg sm:text-xl font-bold text-[#7A2222]">
                         {formatTime(timerSeconds)}
                       </span>
                     )}
@@ -1025,9 +1063,9 @@
                       <button
                         key={m}
                         onClick={() => startTimer(m)}
-                        className={`py-2 px-3 rounded-lg text-xs font-sans font-bold transition-all ${
+                        className={`py-3 px-2 rounded-xl text-xs font-sans font-bold transition-all active:scale-95 ${
                           selectedMinutes === m && timerRunning
-                            ? 'bg-[#123B2A] text-[#F7F1E5] ring-2 ring-[#C7A45B]'
+                            ? 'bg-[#123B2A] text-[#F7F1E5] ring-2 ring-[#C7A45B] shadow-md'
                             : 'bg-[#F7F1E5] text-[#123B2A] hover:bg-[#C7A45B]/20'
                         }`}
                       >
@@ -1038,23 +1076,23 @@
 
                   {timerSeconds === 0 && (
                     <div className="mt-3 text-center text-xs font-serif font-bold text-[#123B2A] animate-pulse">
-                      Perfect Infusion Reached! Strain and Enjoy.
+                      ✨ Perfect Infusion Reached! Strain and Enjoy.
                     </div>
                   )}
                 </div>
               </div>
 
-              <div className="lg:col-span-7 flex flex-col gap-6">
+              <div className="lg:col-span-7 flex flex-col gap-4 sm:gap-6">
                 {steps.map((step) => (
                   <div
                     key={step.num}
-                    className="bg-white/80 backdrop-blur-sm p-6 sm:p-7 rounded-xl border border-[#C7A45B]/20 shadow-sm hover:shadow-md transition-all flex items-start gap-5"
+                    className="bg-white/85 backdrop-blur-sm p-5 sm:p-7 rounded-xl border border-[#C7A45B]/20 shadow-sm hover:shadow-md transition-all flex items-start gap-4 sm:gap-5"
                   >
-                    <div className="w-12 h-12 rounded-full bg-[#123B2A] text-[#E5C77A] flex-shrink-0 flex items-center justify-center font-serif text-lg font-bold shadow-md">
+                    <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-[#123B2A] text-[#E5C77A] flex-shrink-0 flex items-center justify-center font-serif text-base sm:text-lg font-bold shadow-md">
                       {step.num}
                     </div>
                     <div>
-                      <h3 className="font-serif text-xl font-bold text-[#123B2A] mb-1.5">
+                      <h3 className="font-serif text-lg sm:text-xl font-bold text-[#123B2A] mb-1">
                         {step.title}
                       </h3>
                       <p className="font-sans text-xs sm:text-sm text-[#25251F]/80 font-light leading-relaxed">
@@ -1075,28 +1113,28 @@
     // --- SECTION 08: OUR BRAND STORY ---
     function BrandStory() {
       return (
-        <section id="story" className="py-24 sm:py-32 bg-[#123B2A] text-[#F7F1E5] relative overflow-hidden">
-          <div className="max-w-7xl mx-auto px-6 sm:px-12 relative z-10">
+        <section id="story" className="py-16 sm:py-24 lg:py-32 bg-[#123B2A] text-[#F7F1E5] relative overflow-hidden">
+          <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 relative z-10">
             
-            <div className="text-center max-w-2xl mx-auto mb-16 sm:mb-20">
+            <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-20">
               <div className="inline-flex items-center gap-2 mb-3">
                 <span className="w-8 h-[1px] bg-[#C7A45B]" />
-                <span className="text-xs uppercase tracking-[0.3em] text-[#C7A45B] font-sans font-bold">
+                <span className="text-[11px] sm:text-xs uppercase tracking-[0.3em] text-[#C7A45B] font-sans font-bold">
                   Heritage & Heart
                 </span>
                 <span className="w-8 h-[1px] bg-[#C7A45B]" />
               </div>
-              <h2 className="font-serif text-3xl sm:text-5xl font-bold text-[#F7F1E5] tracking-tight mb-4">
+              <h2 className="font-serif text-2xl sm:text-4xl lg:text-5xl font-bold text-[#F7F1E5] tracking-tight mb-3 sm:mb-4">
                 A Journey Inspired by Tea
               </h2>
-              <p className="font-serif italic text-lg sm:text-xl text-[#E9DCC5]/80">
+              <p className="font-serif italic text-base sm:text-xl text-[#E9DCC5]/80">
                 "The Healthy Life Style"
               </p>
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-center">
               
-              <div className="lg:col-span-7 flex flex-col gap-6 text-sm sm:text-base text-[#E9DCC5]/85 font-light leading-relaxed">
+              <div className="lg:col-span-7 flex flex-col gap-4 sm:gap-6 text-xs sm:text-base text-[#E9DCC5]/85 font-light leading-relaxed">
                 <p>
                   <strong className="text-white font-medium">Odisha Tea Corporation</strong> was born out of a genuine love for authentic orthodox tea culture and a commitment to wholesome everyday living.
                 </p>
@@ -1107,20 +1145,20 @@
                   Each leaf tells a story of morning dew, patient cultivation, and the skilled hands of tea pluckers. When you open a pack of Odisha Tea Corporation Darjeeling Tea, you are greeted not by generic processing, but by an authentic sensory connection to the soil, mist, and artisan traditions.
                 </p>
 
-                <blockquote className="my-4 pl-6 border-l-2 border-[#C7A45B] italic font-serif text-lg text-[#F7F1E5] py-2 bg-[#09291E]/40 rounded-r-xl">
+                <blockquote className="my-2 sm:my-4 pl-4 sm:pl-6 border-l-2 border-[#C7A45B] italic font-serif text-base sm:text-lg text-[#F7F1E5] py-2 bg-[#09291E]/40 rounded-r-xl">
                   "We measure our success not merely in harvests, but in the moments of peace and vitality our tea brings to homes every single day."
                 </blockquote>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-4">
-                  <div className="p-5 rounded-xl bg-[#09291E]/60 border border-[#C7A45B]/20">
-                    <h4 className="font-serif text-lg font-bold text-[#C7A45B] mb-2">Our Mission</h4>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 pt-2 sm:pt-4">
+                  <div className="p-4 sm:p-5 rounded-xl bg-[#09291E]/60 border border-[#C7A45B]/20">
+                    <h4 className="font-serif text-base sm:text-lg font-bold text-[#C7A45B] mb-1.5">Our Mission</h4>
                     <p className="text-xs sm:text-sm text-[#E9DCC5]/80 font-light leading-relaxed">
                       To deliver pure, estate-authentic whole-leaf teas that nurture health, soothe the senses, and honor the artisans who pluck each leaf.
                     </p>
                   </div>
 
-                  <div className="p-5 rounded-xl bg-[#09291E]/60 border border-[#C7A45B]/20">
-                    <h4 className="font-serif text-lg font-bold text-[#C7A45B] mb-2">Our Vision</h4>
+                  <div className="p-4 sm:p-5 rounded-xl bg-[#09291E]/60 border border-[#C7A45B]/20">
+                    <h4 className="font-serif text-base sm:text-lg font-bold text-[#C7A45B] mb-1.5">Our Vision</h4>
                     <p className="text-xs sm:text-sm text-[#E9DCC5]/80 font-light leading-relaxed">
                       To establish Odisha Tea Corporation as a recognized symbol of natural living, unadulterated quality, and timeless tea hospitality.
                     </p>
@@ -1133,15 +1171,15 @@
                   <img
                     src="images/tea-processing.jpg"
                     alt="Orthodox tea withering on woven bamboo trays"
-                    className="w-full h-[480px] object-cover transition-transform duration-700 group-hover:scale-105"
+                    className="w-full h-[280px] sm:h-[420px] lg:h-[480px] object-cover transition-transform duration-700 group-hover:scale-105"
                     loading="lazy"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#09291E] via-transparent to-transparent opacity-80" />
-                  <div className="absolute bottom-6 left-6 right-6">
-                    <span className="text-[10px] uppercase tracking-[0.25em] text-[#E5C77A] font-sans font-bold">
+                  <div className="absolute bottom-4 sm:bottom-6 left-4 sm:left-6 right-4 sm:right-6">
+                    <span className="text-[9px] sm:text-[10px] uppercase tracking-[0.25em] text-[#E5C77A] font-sans font-bold">
                       Artisanal Integrity
                     </span>
-                    <p className="font-serif text-lg text-white font-medium">Handcrafted with traditional orthodox care</p>
+                    <p className="font-serif text-base sm:text-lg text-white font-medium">Handcrafted with traditional orthodox care</p>
                   </div>
                 </div>
               </div>
@@ -1153,9 +1191,19 @@
       );
     }
 
-    // --- SECTION 09: TEA EXPERIENCE GALLERY ---
+    // --- SECTION 09: TEA EXPERIENCE GALLERY (TOUCH LIGHTBOX) ---
     function Gallery() {
       const [activePhoto, setActivePhoto] = useState(null);
+
+      // Prevent background scrolling while lightbox is active
+      useEffect(() => {
+        if (activePhoto) {
+          document.body.style.overflow = 'hidden';
+        } else {
+          document.body.style.overflow = '';
+        }
+        return () => { document.body.style.overflow = ''; };
+      }, [activePhoto]);
 
       const galleryItems = [
         {
@@ -1163,71 +1211,71 @@
           title: 'Misty Dawn at the High Terraces',
           category: 'Tea Gardens',
           image: 'images/tea-plantation.jpg',
-          aspect: 'col-span-1 md:col-span-2 row-span-2 h-[380px]',
+          aspect: 'col-span-1 md:col-span-2 row-span-2 h-[260px] sm:h-[380px]',
         },
         {
           id: 'g2',
           title: 'Dew-Kissed Tender Shoot',
           category: 'Fresh Leaves',
           image: 'images/fresh-tea-leaves.jpg',
-          aspect: 'col-span-1 h-[240px]',
+          aspect: 'col-span-1 h-[220px] sm:h-[240px]',
         },
         {
           id: 'g3',
           title: 'Orthodox Bamboo Withering',
           category: 'Craftsmanship',
           image: 'images/tea-processing.jpg',
-          aspect: 'col-span-1 h-[240px]',
+          aspect: 'col-span-1 h-[220px] sm:h-[240px]',
         },
         {
           id: 'g4',
           title: 'Golden Muscatel Infusion',
           category: 'Tea Cups',
           image: 'images/tea-cup.jpg',
-          aspect: 'col-span-1 h-[280px]',
+          aspect: 'col-span-1 h-[240px] sm:h-[280px]',
         },
         {
           id: 'g5',
           title: 'Odisha Tea Corporation Darjeeling Pack',
           category: 'Signature Product',
           image: 'images/darjeeling-tea.png',
-          aspect: 'col-span-1 h-[280px]',
+          aspect: 'col-span-1 h-[240px] sm:h-[280px]',
         },
         {
           id: 'g6',
           title: 'Sunrise Over Mountain Slopes',
           category: 'Landscape',
           image: 'images/hero-preview.jpg',
-          aspect: 'col-span-1 md:col-span-2 h-[280px]',
+          aspect: 'col-span-1 md:col-span-2 h-[240px] sm:h-[280px]',
         },
       ];
 
       return (
-        <section className="py-24 sm:py-32 bg-[#F7F1E5] text-[#25251F] relative">
-          <div className="max-w-7xl mx-auto px-6 sm:px-12">
+        <section className="py-16 sm:py-24 lg:py-32 bg-[#F7F1E5] text-[#25251F] relative">
+          <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
             
-            <div className="text-center max-w-2xl mx-auto mb-16 sm:mb-20">
+            <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-20">
               <div className="inline-flex items-center gap-2 mb-3">
                 <span className="w-8 h-[1px] bg-[#C7A45B]" />
-                <span className="text-xs uppercase tracking-[0.3em] text-[#123B2A] font-sans font-bold">
+                <span className="text-[11px] sm:text-xs uppercase tracking-[0.3em] text-[#123B2A] font-sans font-bold">
                   Visual Moments
                 </span>
                 <span className="w-8 h-[1px] bg-[#C7A45B]" />
               </div>
-              <h2 className="font-serif text-3xl sm:text-5xl font-bold text-[#123B2A] tracking-tight mb-4">
+              <h2 className="font-serif text-2xl sm:text-4xl lg:text-5xl font-bold text-[#123B2A] tracking-tight mb-3 sm:mb-4">
                 Moments Made Better with Tea
               </h2>
-              <p className="font-sans text-sm sm:text-base text-[#25251F]/70 font-light">
+              <p className="font-sans text-xs sm:text-base text-[#25251F]/70 font-light">
                 Glimpses of pristine hill estates, artisan withering, and tranquil teacups.
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
               {galleryItems.map((item) => (
                 <div
                   key={item.id}
                   onClick={() => setActivePhoto(item)}
-                  className={`relative rounded-2xl overflow-hidden cursor-pointer group shadow-md border border-[#C7A45B]/20 bg-white ${item.aspect}`}
+                  className={`relative rounded-2xl overflow-hidden cursor-pointer group shadow-md border border-[#C7A45B]/20 bg-white active:scale-98 transition-transform ${item.aspect}`}
                 >
                   <img
                     src={item.image}
@@ -1235,12 +1283,12 @@
                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                     loading="lazy"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6 text-white" />
-                  <div className="absolute bottom-6 left-6 right-6 text-white transform translate-y-2 group-hover:translate-y-0 opacity-0 group-hover:opacity-100 transition-all duration-300">
-                    <span className="text-[10px] uppercase tracking-[0.25em] text-[#E5C77A] font-sans font-bold">
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex flex-col justify-end p-4 sm:p-6 text-white" />
+                  <div className="absolute bottom-4 sm:bottom-6 left-4 sm:left-6 right-4 sm:right-6 text-white transition-all duration-300">
+                    <span className="text-[9px] sm:text-[10px] uppercase tracking-[0.25em] text-[#E5C77A] font-sans font-bold block mb-1">
                       {item.category}
                     </span>
-                    <p className="font-serif text-lg font-medium">{item.title}</p>
+                    <p className="font-serif text-base sm:text-lg font-medium leading-tight">{item.title}</p>
                   </div>
                 </div>
               ))}
@@ -1250,7 +1298,7 @@
 
           {activePhoto && (
             <div
-              className="fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-4 sm:p-8"
+              className="fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-3 sm:p-6"
               onClick={() => setActivePhoto(null)}
             >
               <div
@@ -1259,27 +1307,28 @@
               >
                 <button
                   onClick={() => setActivePhoto(null)}
-                  className="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-black/60 text-white flex items-center justify-center hover:bg-[#C7A45B] hover:text-[#09291E] transition-colors"
+                  className="absolute top-3 right-3 sm:top-4 sm:right-4 z-10 w-10 h-10 rounded-full bg-black/70 text-white flex items-center justify-center hover:bg-[#C7A45B] hover:text-[#09291E] active:scale-95 transition-colors shadow-lg"
+                  aria-label="Close"
                 >
                   ✕
                 </button>
-                <div className="max-h-[70vh] bg-black flex items-center justify-center overflow-hidden">
+                <div className="max-h-[65dvh] bg-black flex items-center justify-center overflow-hidden">
                   <img
                     src={activePhoto.image}
                     alt={activePhoto.title}
-                    className="max-h-[70vh] w-auto object-contain"
+                    className="max-h-[65dvh] w-auto object-contain"
                   />
                 </div>
-                <div className="p-6 bg-[#09291E] text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-[#C7A45B]/20">
+                <div className="p-4 sm:p-6 bg-[#09291E] text-white flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-t border-[#C7A45B]/20">
                   <div>
-                    <span className="text-xs uppercase tracking-[0.25em] text-[#C7A45B] font-sans font-semibold">
+                    <span className="text-[10px] sm:text-xs uppercase tracking-[0.25em] text-[#C7A45B] font-sans font-semibold">
                       {activePhoto.category}
                     </span>
-                    <h4 className="font-serif text-xl font-bold mt-0.5">{activePhoto.title}</h4>
+                    <h4 className="font-serif text-lg sm:text-xl font-bold mt-0.5">{activePhoto.title}</h4>
                   </div>
                   <button
                     onClick={() => setActivePhoto(null)}
-                    className="text-xs font-sans uppercase tracking-[0.2em] px-4 py-2 rounded-full border border-[#C7A45B]/40 text-[#E9DCC5] hover:bg-[#C7A45B] hover:text-[#09291E] transition-colors"
+                    className="text-xs font-sans uppercase tracking-[0.2em] px-4 py-2.5 rounded-full border border-[#C7A45B]/40 text-[#E9DCC5] hover:bg-[#C7A45B] hover:text-[#09291E] active:scale-95 transition-colors text-center"
                   >
                     Close Preview
                   </button>
@@ -1291,7 +1340,7 @@
       );
     }
 
-    // --- SECTION 11: CONTACT & ENQUIRY ---
+    // --- SECTION 11: CONTACT & ENQUIRY (MOBILE INPUT OPTIMIZED) ---
     function ContactSection() {
       const [formData, setFormData] = useState({
         name: '',
@@ -1331,85 +1380,85 @@
       };
 
       return (
-        <section id="contact" className="py-24 sm:py-32 bg-[#123B2A] text-[#F7F1E5] relative overflow-hidden">
-          <div className="max-w-7xl mx-auto px-6 sm:px-12 relative z-10">
+        <section id="contact" className="py-16 sm:py-24 lg:py-32 bg-[#123B2A] text-[#F7F1E5] relative overflow-hidden">
+          <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 relative z-10">
             
-            <div className="text-center max-w-2xl mx-auto mb-16 sm:mb-20">
+            <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-20">
               <div className="inline-flex items-center gap-2 mb-3">
                 <span className="w-8 h-[1px] bg-[#C7A45B]" />
-                <span className="text-xs uppercase tracking-[0.3em] text-[#C7A45B] font-sans font-bold">
+                <span className="text-[11px] sm:text-xs uppercase tracking-[0.3em] text-[#C7A45B] font-sans font-bold">
                   Get In Touch
                 </span>
                 <span className="w-8 h-[1px] bg-[#C7A45B]" />
               </div>
-              <h2 className="font-serif text-3xl sm:text-5xl font-bold text-[#F7F1E5] tracking-tight mb-4">
+              <h2 className="font-serif text-2xl sm:text-4xl lg:text-5xl font-bold text-[#F7F1E5] tracking-tight mb-3 sm:mb-4">
                 Let's Talk Tea
               </h2>
-              <p className="font-sans text-sm sm:text-base text-[#E9DCC5]/80 font-light">
+              <p className="font-sans text-xs sm:text-base text-[#E9DCC5]/80 font-light">
                 We would love to hear from you. For retail purchases, bulk trade inquiries, or teatime conversations.
               </p>
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16">
               
-              <div className="lg:col-span-5 flex flex-col justify-between space-y-8">
+              <div className="lg:col-span-5 flex flex-col justify-between space-y-6 sm:space-y-8">
                 <div>
-                  <h3 className="font-serif text-2xl font-bold text-[#F7F1E5] mb-6">
+                  <h3 className="font-serif text-xl sm:text-2xl font-bold text-[#F7F1E5] mb-4 sm:mb-6">
                     Corporate Headquarters & Inquiries
                   </h3>
-                  <p className="text-sm text-[#E9DCC5]/80 font-light leading-relaxed mb-8">
+                  <p className="text-xs sm:text-sm text-[#E9DCC5]/80 font-light leading-relaxed mb-6 sm:mb-8">
                     Reach out to our customer care team or connect with our distributors across Odisha and Eastern India.
                   </p>
 
-                  <div className="space-y-6">
-                    <div className="flex items-start gap-4">
-                      <div className="w-10 h-10 rounded-full bg-[#09291E] border border-[#C7A45B]/40 flex items-center justify-center text-[#E5C77A] flex-shrink-0">
-                        <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                  <div className="space-y-4 sm:space-y-6">
+                    <div className="flex items-start gap-3.5">
+                      <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#09291E] border border-[#C7A45B]/40 flex items-center justify-center text-[#E5C77A] flex-shrink-0">
+                        <svg className="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                           <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
                           <circle cx="12" cy="10" r="3" />
                         </svg>
                       </div>
                       <div>
-                        <span className="text-[11px] font-sans uppercase tracking-wider text-[#C7A45B] block font-semibold">
+                        <span className="text-[10px] sm:text-[11px] font-sans uppercase tracking-wider text-[#C7A45B] block font-semibold">
                           Registered Address
                         </span>
-                        <span className="text-sm text-[#F7F1E5] font-light">
+                        <span className="text-xs sm:text-sm text-[#F7F1E5] font-light leading-relaxed block mt-0.5">
                           Odisha Tea Corporation, At-Chatrapur, Dist- Ganjam, Odisha - 761020
                         </span>
                       </div>
                     </div>
 
-                    <div className="flex items-start gap-4">
-                      <div className="w-10 h-10 rounded-full bg-[#09291E] border border-[#C7A45B]/40 flex items-center justify-center text-[#E5C77A] flex-shrink-0">
-                        <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                    <div className="flex items-start gap-3.5">
+                      <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#09291E] border border-[#C7A45B]/40 flex items-center justify-center text-[#E5C77A] flex-shrink-0">
+                        <svg className="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                           <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
                           <polyline points="22,6 12,13 2,6" />
                         </svg>
                       </div>
                       <div>
-                        <span className="text-[11px] font-sans uppercase tracking-wider text-[#C7A45B] block font-semibold">
+                        <span className="text-[10px] sm:text-[11px] font-sans uppercase tracking-wider text-[#C7A45B] block font-semibold">
                           Email Inquiries
                         </span>
                         <a
                           href="mailto:contact@odishateacorporation.com"
-                          className="text-sm text-[#F7F1E5] hover:text-[#C7A45B] transition-colors font-light"
+                          className="text-xs sm:text-sm text-[#F7F1E5] hover:text-[#C7A45B] transition-colors font-light block mt-0.5"
                         >
                           contact@odishateacorporation.com
                         </a>
                       </div>
                     </div>
 
-                    <div className="flex items-start gap-4">
-                      <div className="w-10 h-10 rounded-full bg-[#09291E] border border-[#C7A45B]/40 flex items-center justify-center text-[#E5C77A] flex-shrink-0">
-                        <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                    <div className="flex items-start gap-3.5">
+                      <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#09291E] border border-[#C7A45B]/40 flex items-center justify-center text-[#E5C77A] flex-shrink-0">
+                        <svg className="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                           <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
                         </svg>
                       </div>
                       <div>
-                        <span className="text-[11px] font-sans uppercase tracking-wider text-[#C7A45B] block font-semibold">
+                        <span className="text-[10px] sm:text-[11px] font-sans uppercase tracking-wider text-[#C7A45B] block font-semibold">
                           Direct Telephony
                         </span>
-                        <span className="text-sm text-[#F7F1E5] font-light">
+                        <span className="text-xs sm:text-sm text-[#F7F1E5] font-light block mt-0.5">
                           +91 (Official Corporate Line)
                         </span>
                       </div>
@@ -1417,8 +1466,8 @@
                   </div>
                 </div>
 
-                <div className="p-6 rounded-2xl bg-[#09291E] border border-[#C7A45B]/40 shadow-xl">
-                  <span className="text-xs font-sans uppercase tracking-[0.2em] text-[#C7A45B] font-bold block mb-2">
+                <div className="p-5 sm:p-6 rounded-2xl bg-[#09291E] border border-[#C7A45B]/40 shadow-xl">
+                  <span className="text-[10px] sm:text-xs font-sans uppercase tracking-[0.2em] text-[#C7A45B] font-bold block mb-1.5">
                     Fastest Response
                   </span>
                   <p className="text-xs text-[#E9DCC5]/80 font-light mb-4 leading-relaxed">
@@ -1426,7 +1475,7 @@
                   </p>
                   <button
                     onClick={handleWhatsAppDirect}
-                    className="w-full py-3 px-6 rounded-full bg-[#25D366] hover:bg-[#20ba59] text-white font-sans text-xs font-bold uppercase tracking-[0.15em] transition-all flex items-center justify-center gap-2 shadow-lg shadow-black/30"
+                    className="w-full py-3.5 px-6 rounded-full bg-[#25D366] hover:bg-[#20ba59] active:scale-95 text-white font-sans text-xs font-bold uppercase tracking-[0.15em] transition-all flex items-center justify-center gap-2 shadow-lg shadow-black/30"
                   >
                     <span>Chat On WhatsApp</span>
                     <span>↗</span>
@@ -1435,16 +1484,16 @@
 
               </div>
 
-              <div className="lg:col-span-7 bg-[#09291E]/80 backdrop-blur-md p-8 sm:p-10 rounded-2xl border border-[#C7A45B]/30 shadow-2xl">
+              <div className="lg:col-span-7 bg-[#09291E]/80 backdrop-blur-md p-6 sm:p-10 rounded-2xl border border-[#C7A45B]/30 shadow-2xl">
                 {submitted ? (
-                  <div className="py-16 text-center flex flex-col items-center">
-                    <div className="w-16 h-16 rounded-full bg-[#C7A45B] text-[#09291E] flex items-center justify-center text-2xl font-bold mb-4">
+                  <div className="py-12 sm:py-16 text-center flex flex-col items-center">
+                    <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-[#C7A45B] text-[#09291E] flex items-center justify-center text-2xl font-bold mb-4 shadow-lg">
                       ✓
                     </div>
-                    <h3 className="font-serif text-2xl font-bold text-[#F7F1E5] mb-2">
+                    <h3 className="font-serif text-xl sm:text-2xl font-bold text-[#F7F1E5] mb-2">
                       Thank You for Reaching Out
                     </h3>
-                    <p className="text-sm text-[#E9DCC5]/80 font-light max-w-md mx-auto mb-6 leading-relaxed">
+                    <p className="text-xs sm:text-sm text-[#E9DCC5]/80 font-light max-w-md mx-auto mb-6 leading-relaxed">
                       We have recorded your enquiry. Our tea hospitality team will contact you at <strong className="text-white">{formData.email}</strong> shortly.
                     </p>
                     <button
@@ -1452,15 +1501,15 @@
                         setSubmitted(false);
                         setFormData({ name: '', email: '', phone: '', subject: 'Retail Purchase Enquiry', message: '' });
                       }}
-                      className="px-6 py-2.5 rounded-full border border-[#C7A45B] text-[#C7A45B] hover:bg-[#C7A45B] hover:text-[#09291E] text-xs font-sans font-bold uppercase tracking-wider transition-colors"
+                      className="px-6 py-3 rounded-full border border-[#C7A45B] text-[#C7A45B] hover:bg-[#C7A45B] hover:text-[#09291E] active:scale-95 text-xs font-sans font-bold uppercase tracking-wider transition-all"
                     >
                       Send Another Message
                     </button>
                   </div>
                 ) : (
-                  <form onSubmit={handleSubmit} className="space-y-6">
+                  <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-6">
                     <div>
-                      <label className="block text-xs font-sans uppercase tracking-wider text-[#C7A45B] font-semibold mb-2">
+                      <label className="block text-[11px] sm:text-xs font-sans uppercase tracking-wider text-[#C7A45B] font-semibold mb-1.5">
                         Full Name *
                       </label>
                       <input
@@ -1468,49 +1517,51 @@
                         value={formData.name}
                         onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                         placeholder="Enter your name"
-                        className="w-full px-4 py-3 rounded-xl bg-[#123B2A]/60 border border-[#C7A45B]/30 text-white placeholder-white/30 text-sm focus:outline-none focus:border-[#C7A45B] transition-colors"
+                        className="w-full px-4 py-3 sm:py-3.5 rounded-xl bg-[#123B2A]/60 border border-[#C7A45B]/30 text-white placeholder-white/30 text-base sm:text-sm focus:outline-none focus:border-[#C7A45B] transition-colors"
                       />
                       {errors.name && <p className="text-red-400 text-xs mt-1">{errors.name}</p>}
                     </div>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
                       <div>
-                        <label className="block text-xs font-sans uppercase tracking-wider text-[#C7A45B] font-semibold mb-2">
+                        <label className="block text-[11px] sm:text-xs font-sans uppercase tracking-wider text-[#C7A45B] font-semibold mb-1.5">
                           Email Address *
                         </label>
                         <input
                           type="email"
+                          inputMode="email"
                           value={formData.email}
                           onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                           placeholder="name@example.com"
-                          className="w-full px-4 py-3 rounded-xl bg-[#123B2A]/60 border border-[#C7A45B]/30 text-white placeholder-white/30 text-sm focus:outline-none focus:border-[#C7A45B] transition-colors"
+                          className="w-full px-4 py-3 sm:py-3.5 rounded-xl bg-[#123B2A]/60 border border-[#C7A45B]/30 text-white placeholder-white/30 text-base sm:text-sm focus:outline-none focus:border-[#C7A45B] transition-colors"
                         />
                         {errors.email && <p className="text-red-400 text-xs mt-1">{errors.email}</p>}
                       </div>
 
                       <div>
-                        <label className="block text-xs font-sans uppercase tracking-wider text-[#C7A45B] font-semibold mb-2">
+                        <label className="block text-[11px] sm:text-xs font-sans uppercase tracking-wider text-[#C7A45B] font-semibold mb-1.5">
                           Phone Number *
                         </label>
                         <input
                           type="tel"
+                          inputMode="tel"
                           value={formData.phone}
                           onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                           placeholder="+91 00000 00000"
-                          className="w-full px-4 py-3 rounded-xl bg-[#123B2A]/60 border border-[#C7A45B]/30 text-white placeholder-white/30 text-sm focus:outline-none focus:border-[#C7A45B] transition-colors"
+                          className="w-full px-4 py-3 sm:py-3.5 rounded-xl bg-[#123B2A]/60 border border-[#C7A45B]/30 text-white placeholder-white/30 text-base sm:text-sm focus:outline-none focus:border-[#C7A45B] transition-colors"
                         />
                         {errors.phone && <p className="text-red-400 text-xs mt-1">{errors.phone}</p>}
                       </div>
                     </div>
 
                     <div>
-                      <label className="block text-xs font-sans uppercase tracking-wider text-[#C7A45B] font-semibold mb-2">
+                      <label className="block text-[11px] sm:text-xs font-sans uppercase tracking-wider text-[#C7A45B] font-semibold mb-1.5">
                         Subject / Enquiry Type
                       </label>
                       <select
                         value={formData.subject}
                         onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                        className="w-full px-4 py-3 rounded-xl bg-[#123B2A] border border-[#C7A45B]/30 text-white text-sm focus:outline-none focus:border-[#C7A45B] transition-colors"
+                        className="w-full px-4 py-3 sm:py-3.5 rounded-xl bg-[#123B2A] border border-[#C7A45B]/30 text-white text-base sm:text-sm focus:outline-none focus:border-[#C7A45B] transition-colors"
                       >
                         <option value="Retail Purchase Enquiry">Retail Purchase Enquiry (Darjeeling Tea / Himalayan Elixir)</option>
                         <option value="Bulk & Wholesale Distribution">Bulk & Wholesale Distribution</option>
@@ -1520,22 +1571,22 @@
                     </div>
 
                     <div>
-                      <label className="block text-xs font-sans uppercase tracking-wider text-[#C7A45B] font-semibold mb-2">
+                      <label className="block text-[11px] sm:text-xs font-sans uppercase tracking-wider text-[#C7A45B] font-semibold mb-1.5">
                         Your Message *
                       </label>
                       <textarea
-                        rows="4"
+                        rows={4}
                         value={formData.message}
                         onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                         placeholder="Tell us about your requirements or enquiry..."
-                        className="w-full px-4 py-3 rounded-xl bg-[#123B2A]/60 border border-[#C7A45B]/30 text-white placeholder-white/30 text-sm focus:outline-none focus:border-[#C7A45B] transition-colors resize-none"
+                        className="w-full px-4 py-3 sm:py-3.5 rounded-xl bg-[#123B2A]/60 border border-[#C7A45B]/30 text-white placeholder-white/30 text-base sm:text-sm focus:outline-none focus:border-[#C7A45B] transition-colors resize-none"
                       />
                       {errors.message && <p className="text-red-400 text-xs mt-1">{errors.message}</p>}
                     </div>
 
                     <button
                       type="submit"
-                      className="w-full py-4 rounded-full bg-[#C7A45B] hover:bg-[#E5C77A] text-[#09291E] font-sans text-xs font-bold uppercase tracking-[0.2em] transition-all duration-300 shadow-xl shadow-black/40"
+                      className="w-full py-4 rounded-full bg-[#C7A45B] hover:bg-[#E5C77A] active:scale-95 text-[#09291E] font-sans text-xs font-bold uppercase tracking-[0.2em] transition-all duration-300 shadow-xl shadow-black/40"
                     >
                       Submit Official Enquiry
                     </button>
@@ -1550,35 +1601,35 @@
       );
     }
 
-    // --- SECTION 12: FOOTER ---
+    // --- SECTION 12: FOOTER (RESPONSIVE) ---
     function Footer() {
       const [legalModal, setLegalModal] = useState(null);
 
       return (
-        <footer className="bg-[#09291E] text-[#F7F1E5] pt-20 pb-12 border-t border-[#C7A45B]/20 relative">
-          <div className="max-w-7xl mx-auto px-6 sm:px-12">
+        <footer className="bg-[#09291E] text-[#F7F1E5] pt-16 sm:pt-20 pb-12 border-t border-[#C7A45B]/20 relative">
+          <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
             
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 pb-16 border-b border-[#C7A45B]/20">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-12 pb-12 sm:pb-16 border-b border-[#C7A45B]/20">
               
               <div className="lg:col-span-5 flex flex-col justify-between">
                 <div>
-                  <div className="flex items-center gap-4 mb-6">
+                  <div className="flex items-center gap-3.5 mb-5 sm:mb-6">
                     <img
                       src="images/otc-logo.png"
                       alt="Odisha Tea Corporation Official Logo"
-                      className="w-14 h-14 object-contain drop-shadow-lg"
+                      className="w-12 h-12 sm:w-14 sm:h-14 object-contain drop-shadow-lg"
                     />
                     <div>
-                      <span className="font-serif text-xl font-bold tracking-[0.2em] text-[#F7F1E5] uppercase block leading-none">
+                      <span className="font-serif text-lg sm:text-xl font-bold tracking-[0.18em] sm:tracking-[0.2em] text-[#F7F1E5] uppercase block leading-none">
                         Odisha Tea
                       </span>
-                      <span className="font-serif text-xs font-semibold tracking-[0.35em] text-[#C7A45B] uppercase block mt-0.5">
+                      <span className="font-serif text-[10px] sm:text-xs font-semibold tracking-[0.3em] sm:tracking-[0.35em] text-[#C7A45B] uppercase block mt-0.5">
                         Corporation
                       </span>
                     </div>
                   </div>
 
-                  <p className="font-serif italic text-base text-[#C7A45B] mb-4">
+                  <p className="font-serif italic text-sm sm:text-base text-[#C7A45B] mb-3 sm:mb-4">
                     "The Healthy Life Style"
                   </p>
 
@@ -1587,54 +1638,56 @@
                   </p>
                 </div>
 
-                <div className="flex items-center gap-4 text-[#C7A45B]">
-                  <a href="#hero" className="w-9 h-9 rounded-full bg-[#123B2A] border border-[#C7A45B]/30 flex items-center justify-center hover:bg-[#C7A45B] hover:text-[#09291E] transition-colors" title="Official Network">
+                <div className="flex items-center gap-3.5 text-[#C7A45B]">
+                  <a href="#hero" className="w-10 h-10 rounded-full bg-[#123B2A] border border-[#C7A45B]/30 flex items-center justify-center hover:bg-[#C7A45B] hover:text-[#09291E] active:scale-95 transition-colors" title="Official Network">
                     <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
                   </a>
-                  <a href="#contact" className="w-9 h-9 rounded-full bg-[#123B2A] border border-[#C7A45B]/30 flex items-center justify-center hover:bg-[#C7A45B] hover:text-[#09291E] transition-colors" title="Contact Us">
+                  <a href="#contact" className="w-10 h-10 rounded-full bg-[#123B2A] border border-[#C7A45B]/30 flex items-center justify-center hover:bg-[#C7A45B] hover:text-[#09291E] active:scale-95 transition-colors" title="Contact Us">
                     <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
                   </a>
-                  <a href="#collection" className="w-9 h-9 rounded-full bg-[#123B2A] border border-[#C7A45B]/30 flex items-center justify-center hover:bg-[#C7A45B] hover:text-[#09291E] transition-colors" title="Our Tea">
+                  <a href="#collection" className="w-10 h-10 rounded-full bg-[#123B2A] border border-[#C7A45B]/30 flex items-center justify-center hover:bg-[#C7A45B] hover:text-[#09291E] active:scale-95 transition-colors" title="Our Tea">
                     <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/></svg>
                   </a>
                 </div>
               </div>
 
-              <div className="lg:col-span-2">
-                <h4 className="font-serif text-sm font-bold text-[#C7A45B] uppercase tracking-[0.2em] mb-6">
-                  Navigation
-                </h4>
-                <ul className="space-y-3 font-sans text-xs text-[#E9DCC5]/80 uppercase tracking-widest">
-                  <li><a href="#hero" className="hover:text-[#C7A45B] transition-colors">Home</a></li>
-                  <li><a href="#about" className="hover:text-[#C7A45B] transition-colors">About Us</a></li>
-                  <li><a href="#collection" className="hover:text-[#C7A45B] transition-colors">Our Tea</a></li>
-                  <li><a href="#process" className="hover:text-[#C7A45B] transition-colors">Our Process</a></li>
-                  <li><a href="#story" className="hover:text-[#C7A45B] transition-colors">Our Story</a></li>
-                  <li><a href="#contact" className="hover:text-[#C7A45B] transition-colors">Contact</a></li>
-                </ul>
-              </div>
+              <div className="grid grid-cols-2 gap-8 lg:col-span-4">
+                <div>
+                  <h4 className="font-serif text-xs sm:text-sm font-bold text-[#C7A45B] uppercase tracking-[0.2em] mb-4 sm:mb-6">
+                    Navigation
+                  </h4>
+                  <ul className="space-y-2.5 sm:space-y-3 font-sans text-xs text-[#E9DCC5]/80 uppercase tracking-widest">
+                    <li><a href="#hero" className="hover:text-[#C7A45B] transition-colors py-1 block">Home</a></li>
+                    <li><a href="#about" className="hover:text-[#C7A45B] transition-colors py-1 block">About Us</a></li>
+                    <li><a href="#collection" className="hover:text-[#C7A45B] transition-colors py-1 block">Our Tea</a></li>
+                    <li><a href="#process" className="hover:text-[#C7A45B] transition-colors py-1 block">Our Process</a></li>
+                    <li><a href="#story" className="hover:text-[#C7A45B] transition-colors py-1 block">Our Story</a></li>
+                    <li><a href="#contact" className="hover:text-[#C7A45B] transition-colors py-1 block">Contact</a></li>
+                  </ul>
+                </div>
 
-              <div className="lg:col-span-2">
-                <h4 className="font-serif text-sm font-bold text-[#C7A45B] uppercase tracking-[0.2em] mb-6">
-                  Collections
-                </h4>
-                <ul className="space-y-3 font-sans text-xs text-[#E9DCC5]/80 uppercase tracking-widest">
-                  <li><a href="#collection" className="hover:text-[#C7A45B] transition-colors">Darjeeling Tea</a></li>
-                  <li><a href="#collection" className="hover:text-[#C7A45B] transition-colors">Himalayan Elixir</a></li>
-                  <li><a href="#process" className="hover:text-[#C7A45B] transition-colors">Orthodox Leaves</a></li>
-                  <li><a href="#story" className="hover:text-[#C7A45B] transition-colors">Estate Selection</a></li>
-                </ul>
+                <div>
+                  <h4 className="font-serif text-xs sm:text-sm font-bold text-[#C7A45B] uppercase tracking-[0.2em] mb-4 sm:mb-6">
+                    Collections
+                  </h4>
+                  <ul className="space-y-2.5 sm:space-y-3 font-sans text-xs text-[#E9DCC5]/80 uppercase tracking-widest">
+                    <li><a href="#collection" className="hover:text-[#C7A45B] transition-colors py-1 block">Darjeeling</a></li>
+                    <li><a href="#collection" className="hover:text-[#C7A45B] transition-colors py-1 block">Himalayan</a></li>
+                    <li><a href="#process" className="hover:text-[#C7A45B] transition-colors py-1 block">Orthodox</a></li>
+                    <li><a href="#story" className="hover:text-[#C7A45B] transition-colors py-1 block">Estates</a></li>
+                  </ul>
+                </div>
               </div>
 
               <div className="lg:col-span-3">
-                <h4 className="font-serif text-sm font-bold text-[#C7A45B] uppercase tracking-[0.2em] mb-6">
+                <h4 className="font-serif text-xs sm:text-sm font-bold text-[#C7A45B] uppercase tracking-[0.2em] mb-4 sm:mb-6">
                   Head Office
                 </h4>
-                <p className="font-sans text-xs text-[#E9DCC5]/80 font-light leading-relaxed mb-4">
+                <p className="font-sans text-xs text-[#E9DCC5]/80 font-light leading-relaxed mb-3">
                   Odisha Tea Corporation<br />
                   At-Chatrapur, Dist- Ganjam, Odisha - 761020
                 </p>
-                <p className="font-sans text-xs text-[#E9DCC5]/80 font-light leading-relaxed mb-6">
+                <p className="font-sans text-xs text-[#E9DCC5]/80 font-light leading-relaxed mb-5">
                   Email: contact@odishateacorporation.com<br />
                   Inquiries: Monday – Saturday
                 </p>
@@ -1645,19 +1698,19 @@
 
             </div>
 
-            <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs font-sans text-[#E9DCC5]/60 gap-4">
+            <div className="pt-6 sm:pt-8 flex flex-col sm:flex-row items-center justify-between text-xs font-sans text-[#E9DCC5]/60 gap-3">
               <p>© {new Date().getFullYear()} Odisha Tea Corporation. All rights reserved.</p>
-              <div className="flex items-center gap-6">
+              <div className="flex items-center gap-4 sm:gap-6">
                 <button
                   onClick={() => setLegalModal('privacy')}
-                  className="hover:text-[#C7A45B] transition-colors"
+                  className="hover:text-[#C7A45B] transition-colors py-1"
                 >
                   Privacy Policy
                 </button>
                 <span className="text-[#C7A45B]/40">•</span>
                 <button
                   onClick={() => setLegalModal('terms')}
-                  className="hover:text-[#C7A45B] transition-colors"
+                  className="hover:text-[#C7A45B] transition-colors py-1"
                 >
                   Terms of Service
                 </button>
@@ -1668,20 +1721,20 @@
 
           {legalModal && (
             <div
-              className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-6"
+              className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4 sm:p-6"
               onClick={() => setLegalModal(null)}
             >
               <div
-                className="max-w-lg w-full bg-[#09291E] border border-[#C7A45B]/40 p-8 rounded-2xl text-[#F7F1E5] shadow-2xl relative"
+                className="max-w-lg w-full bg-[#09291E] border border-[#C7A45B]/40 p-6 sm:p-8 rounded-2xl text-[#F7F1E5] shadow-2xl relative"
                 onClick={(e) => e.stopPropagation()}
               >
                 <button
                   onClick={() => setLegalModal(null)}
-                  className="absolute top-4 right-4 text-white/70 hover:text-white"
+                  className="absolute top-4 right-4 text-white/70 hover:text-white w-8 h-8 flex items-center justify-center text-lg"
                 >
                   ✕
                 </button>
-                <h3 className="font-serif text-2xl font-bold text-[#C7A45B] mb-4">
+                <h3 className="font-serif text-xl sm:text-2xl font-bold text-[#C7A45B] mb-3">
                   {legalModal === 'privacy' ? 'Privacy Policy' : 'Terms of Service'}
                 </h3>
                 <div className="text-xs text-[#E9DCC5]/80 font-light space-y-3 leading-relaxed max-h-60 overflow-y-auto pr-2">
@@ -1694,7 +1747,7 @@
                 </div>
                 <button
                   onClick={() => setLegalModal(null)}
-                  className="mt-6 w-full py-2.5 rounded-full bg-[#C7A45B] text-[#09291E] font-sans text-xs font-bold uppercase tracking-wider"
+                  className="mt-6 w-full py-3 rounded-full bg-[#C7A45B] text-[#09291E] font-sans text-xs font-bold uppercase tracking-wider active:scale-95"
                 >
                   Understood
                 </button>
@@ -1705,7 +1758,7 @@
       );
     }
 
-    // --- PRODUCT QUICK VIEW MODAL ---
+    // --- PRODUCT QUICK VIEW MODAL (MOBILE-OPTIMIZED) ---
     function ProductModal({ product, onClose }) {
       if (!product) return null;
 
@@ -1714,60 +1767,65 @@
         window.open(`https://wa.me/?text=${text}`, '_blank');
       };
 
+      useEffect(() => {
+        document.body.style.overflow = 'hidden';
+        return () => { document.body.style.overflow = ''; };
+      }, []);
+
       return (
         <div
-          className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4 sm:p-6 overflow-y-auto"
+          className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-6 overflow-y-auto"
           onClick={onClose}
         >
           <div
-            className="max-w-3xl w-full bg-[#FAF7F2] rounded-3xl overflow-hidden border border-[#C7A45B]/40 shadow-2xl relative my-8"
+            className="max-w-3xl w-full max-h-[92dvh] overflow-y-auto bg-[#FAF7F2] rounded-2xl sm:rounded-3xl border border-[#C7A45B]/40 shadow-2xl relative my-auto sm:my-8"
             onClick={(e) => e.stopPropagation()}
           >
             <button
               onClick={onClose}
-              className="absolute top-5 right-5 z-20 w-10 h-10 rounded-full bg-white/80 border border-[#C7A45B]/30 flex items-center justify-center text-[#123B2A] hover:bg-[#123B2A] hover:text-[#F7F1E5] transition-colors shadow-md"
+              className="absolute top-4 right-4 z-30 w-10 h-10 rounded-full bg-white/90 border border-[#C7A45B]/30 flex items-center justify-center text-[#123B2A] hover:bg-[#123B2A] hover:text-[#F7F1E5] transition-colors shadow-md active:scale-95"
               aria-label="Close modal"
             >
               ✕
             </button>
 
             <div className="grid grid-cols-1 md:grid-cols-12">
-              <div className="md:col-span-5 bg-gradient-to-b from-[#F7F1E5] to-[#E9DCC5] p-8 flex items-center justify-center relative min-h-[300px]">
-                <span className="absolute top-5 left-5 px-3 py-1 rounded-full bg-[#123B2A] text-[#E5C77A] text-[9px] font-sans font-bold uppercase tracking-widest">
+              <div className="md:col-span-5 bg-gradient-to-b from-[#F7F1E5] to-[#E9DCC5] p-6 sm:p-8 flex items-center justify-center relative min-h-[220px] sm:min-h-[300px]">
+                <span className="absolute top-4 left-4 px-3 py-1 rounded-full bg-[#123B2A] text-[#E5C77A] text-[9px] font-sans font-bold uppercase tracking-widest">
                   {product.badge}
                 </span>
                 <img
                   src={product.image}
                   alt={product.name}
-                  className="max-h-[300px] w-auto object-contain drop-shadow-2xl"
+                  className="max-h-[200px] sm:max-h-[280px] w-auto object-contain drop-shadow-2xl"
                 />
               </div>
 
-              <div className="md:col-span-7 p-6 sm:p-10 flex flex-col justify-between text-[#25251F]">
+              <div className="md:col-span-7 p-6 sm:p-8 lg:p-10 flex flex-col justify-between text-[#25251F]">
                 <div>
-                  <span className="text-[11px] font-sans uppercase tracking-[0.25em] text-[#C7A45B] font-bold block mb-1">
+                  <span className="text-[10px] sm:text-[11px] font-sans uppercase tracking-[0.25em] text-[#C7A45B] font-bold block mb-1">
                     {product.subtitle}
                   </span>
-                  <h3 className="font-serif text-3xl font-bold text-[#123B2A] mb-2">
+                  <h3 className="font-serif text-2xl sm:text-3xl font-bold text-[#123B2A] mb-2">
                     {product.name}
                   </h3>
-                  <p className="text-xs font-sans text-[#123B2A]/70 mb-4 font-medium">
+                  <p className="text-xs font-sans text-[#123B2A]/70 mb-3 sm:mb-4 font-medium">
                     Package Format: <strong className="text-[#123B2A]">{product.weight}</strong>
                   </p>
 
-                  <p className="font-sans text-xs sm:text-sm text-[#25251F]/80 leading-relaxed font-light mb-6">
+                  <p className="font-sans text-xs sm:text-sm text-[#25251F]/80 leading-relaxed font-light mb-5 sm:mb-6">
                     {product.description}
                   </p>
 
-                  <div className="mb-6">
+                  <div className="mb-5 sm:mb-6">
                     <span className="text-[10px] uppercase tracking-wider text-[#123B2A] font-bold font-sans block mb-2">
                       Cupping & Aroma Notes:
                     </span>
-                    <div className="flex flex-wrap gap-2">
+                    <div className="flex flex-wrap gap-1.5 sm:gap-2">
                       {product.tastingNotes.map((note) => (
                         <span
                           key={note}
-                          className="px-3 py-1 rounded-full bg-white text-[#123B2A] text-xs font-sans font-medium border border-[#C7A45B]/30 shadow-sm"
+                          className="px-2.5 py-1 rounded-full bg-white text-[#123B2A] text-[11px] sm:text-xs font-sans font-medium border border-[#C7A45B]/30 shadow-sm"
                         >
                           {note}
                         </span>
@@ -1775,31 +1833,31 @@
                     </div>
                   </div>
 
-                  <div className="p-4 rounded-xl bg-white border border-[#C7A45B]/20 mb-6 shadow-sm">
+                  <div className="p-3.5 sm:p-4 rounded-xl bg-white border border-[#C7A45B]/20 mb-5 sm:mb-6 shadow-sm">
                     <span className="text-[10px] uppercase tracking-wider text-[#C7A45B] font-bold font-sans block mb-2">
                       Recommended Preparation:
                     </span>
-                    <div className="grid grid-cols-3 gap-2 text-center text-xs font-sans">
-                      <div className="p-2 rounded-lg bg-[#FAF7F2]">
-                        <span className="text-[10px] text-gray-500 block">Water Temp</span>
-                        <strong className="text-[#123B2A]">{product.brewing.temp}</strong>
+                    <div className="grid grid-cols-3 gap-1.5 sm:gap-2 text-center text-xs font-sans">
+                      <div className="p-1.5 sm:p-2 rounded-lg bg-[#FAF7F2]">
+                        <span className="text-[9px] sm:text-[10px] text-gray-500 block">Water Temp</span>
+                        <strong className="text-[11px] sm:text-xs text-[#123B2A]">{product.brewing.temp}</strong>
                       </div>
-                      <div className="p-2 rounded-lg bg-[#FAF7F2]">
-                        <span className="text-[10px] text-gray-500 block">Steep Time</span>
-                        <strong className="text-[#123B2A]">{product.brewing.time}</strong>
+                      <div className="p-1.5 sm:p-2 rounded-lg bg-[#FAF7F2]">
+                        <span className="text-[9px] sm:text-[10px] text-gray-500 block">Steep Time</span>
+                        <strong className="text-[11px] sm:text-xs text-[#123B2A]">{product.brewing.time}</strong>
                       </div>
-                      <div className="p-2 rounded-lg bg-[#FAF7F2]">
-                        <span className="text-[10px] text-gray-500 block">Portion</span>
-                        <strong className="text-[#123B2A]">{product.brewing.amount}</strong>
+                      <div className="p-1.5 sm:p-2 rounded-lg bg-[#FAF7F2]">
+                        <span className="text-[9px] sm:text-[10px] text-gray-500 block">Portion</span>
+                        <strong className="text-[11px] sm:text-xs text-[#123B2A]">{product.brewing.amount}</strong>
                       </div>
                     </div>
                   </div>
                 </div>
 
-                <div className="pt-4 border-t border-[#C7A45B]/20 flex items-center gap-4">
+                <div className="pt-4 border-t border-[#C7A45B]/20">
                   <button
                     onClick={handleWhatsAppOrder}
-                    className="flex-1 py-3.5 px-6 rounded-full bg-[#123B2A] hover:bg-[#09291E] text-[#F7F1E5] font-sans text-xs font-bold uppercase tracking-[0.15em] transition-all flex items-center justify-center gap-2 shadow-lg shadow-[#123B2A]/30"
+                    className="w-full py-3.5 px-6 rounded-full bg-[#123B2A] hover:bg-[#09291E] active:scale-95 text-[#F7F1E5] font-sans text-xs font-bold uppercase tracking-[0.15em] transition-all flex items-center justify-center gap-2 shadow-lg shadow-[#123B2A]/30"
                   >
                     <span>Enquire On WhatsApp</span>
                     <span className="text-[#E5C77A]">→</span>
@@ -1814,7 +1872,7 @@
       );
     }
 
-    // --- ROOT APP ---
+    // --- ROOT APP (WITH MOBILE FLOATING WHATSAPP PILL) ---
     function App() {
       const [selectedProduct, setSelectedProduct] = useState(null);
 
@@ -1831,10 +1889,29 @@
           <Gallery />
           <ContactSection />
           <Footer />
+
+          {/* Product Quick View Modal */}
           <ProductModal
             product={selectedProduct}
             onClose={() => setSelectedProduct(null)}
           />
+
+          {/* Floating WhatsApp Quick-Action Pill for Mobile & Tablet */}
+          <div className="fixed bottom-5 right-5 z-40 sm:hidden">
+            <button
+              onClick={() => {
+                const text = encodeURIComponent('Hello Odisha Tea Corporation, I would like to enquire about your tea products.');
+                window.open(`https://wa.me/?text=${text}`, '_blank');
+              }}
+              className="flex items-center gap-2 px-4 py-3 rounded-full bg-[#25D366] text-white font-sans text-xs font-bold shadow-2xl shadow-black/60 active:scale-95 transition-all border border-white/20"
+              aria-label="Chat on WhatsApp"
+            >
+              <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/>
+              </svg>
+              <span>WhatsApp</span>
+            </button>
+          </div>
         </div>
       );
     }
