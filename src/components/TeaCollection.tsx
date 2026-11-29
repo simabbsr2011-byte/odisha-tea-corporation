@@ -7,13 +7,13 @@ interface TeaCollectionProps {
 
 export const PRODUCTS: Product[] = [
   {
-    id: 'darjeeling-tea',
+    id: 'darjeeling-tea-pouch',
     name: 'Darjeeling Tea',
-    subtitle: 'Original Estate Blend',
-    badge: 'Signature Edition',
+    subtitle: 'The Healthy Life Style',
+    badge: 'Classic Pouch',
     description: 'Distinctive muscatel character with delicate floral aroma and a shimmering amber liquor. Sourced from high-altitude slopes to deliver an authentic, uplifting tea experience.',
     weight: '250g Vacuum Pouch',
-    image: 'public/images/darjeeling-tea.png',
+    image: 'images/darjeeling-tea.png',
     tastingNotes: ['Muscatel Grape', 'Wild Mountain Honey', 'Delicate Citrus'],
     brewing: {
       temp: '90°C - 95°C',
@@ -28,24 +28,24 @@ export const PRODUCTS: Product[] = [
     ]
   },
   {
-    id: 'himalayan-elixir',
-    name: 'Himalayan Elixir',
-    subtitle: 'Reserve Whole Leaf',
-    badge: 'Artisan Reserve',
-    description: 'Selected flush whole leaves and tender silver tips harvested during peak season. Delivers a rounded, lingering sweetness and an exceptionally clean, rejuvenating finish.',
-    weight: '100g Artisan Tin',
-    image: 'public/images/himalayan-elixir.png',
-    tastingNotes: ['Fresh Spring Blossom', 'Sweet Apricot', 'Subtle Pine'],
+    id: 'darjeeling-tea-tin',
+    name: 'Darjeeling Tea — Tin Caddy',
+    subtitle: 'The Healthy Life Style',
+    badge: '100% Natural Tin',
+    description: 'Signature orthodox whole-leaf tea sealed in a luxury vintage metal caddy with airtight protection. Features the classic tea garden illustration and preserves precious aromatic oils.',
+    weight: 'Premium Metal Caddy',
+    image: 'images/darjeeling-tea-tin.png',
+    tastingNotes: ['Fresh Spring Flush', 'Rich Muscatel', 'Warm Amber Undertone'],
     brewing: {
-      temp: '85°C - 90°C',
-      time: '3 Minutes',
-      amount: '2.0g / 200ml',
+      temp: '90°C - 95°C',
+      time: '3 - 4 Minutes',
+      amount: '2.5g / 200ml',
     },
     features: [
-      'Airtight luxury metal canister with gold seal',
-      'Hand-plucked tender buds & leaves',
-      'Smooth, naturally sweet liquor',
-      'Perfect for tranquil afternoon rituals'
+      'Authentic Odisha Tea Corporation tin container',
+      '100% natural orthodox ingredients',
+      'Airtight seal preserving essential aroma oils',
+      'Perfect for gifts and tea connoisseurs'
     ]
   }
 ];

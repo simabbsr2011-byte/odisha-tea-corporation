@@ -8,6 +8,7 @@ import { WhyChooseUs } from './components/WhyChooseUs';
 import { ArtOfBrewing } from './components/ArtOfBrewing';
 import { BrandStory } from './components/BrandStory';
 import { Gallery } from './components/Gallery';
+import { Testimonials } from './components/Testimonials';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 import { ProductModal } from './components/ProductModal';
@@ -45,7 +46,8 @@ export const App: React.FC = () => {
       {/* SECTION 09: Tea Experience Gallery */}
       <Gallery />
 
-      {/* SECTION 10: Customer Testimonials (Hidden until verified authentic reviews are provided) */}
+      {/* SECTION 10: Customer Testimonials */}
+      <Testimonials />
 
       {/* SECTION 11: Contact & Enquiry */}
       <ContactSection />
