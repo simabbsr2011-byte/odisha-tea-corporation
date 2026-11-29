@@ -13,24 +13,24 @@ export const BrandIntro: React.FC = () => {
           <div className="lg:col-span-6 relative">
             <div className="relative z-10 rounded-2xl overflow-hidden shadow-2xl border border-[#C7A45B]/30 group">
               <img
-                src="public/images/tea-plantation.jpg"
+                src="images/tea-plantation.jpg"
                 alt="High altitude tea garden landscape"
-                className="w-full h-[420px] object-cover transition-transform duration-700 group-hover:scale-105"
+                className="w-full h-[320px] sm:h-[460px] object-cover transition-transform duration-700 group-hover:scale-105"
                 loading="lazy"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
-              <div className="absolute bottom-6 left-6 text-white">
+              <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+              <div className="absolute bottom-6 left-6 text-white pr-4">
                 <span className="text-[10px] uppercase tracking-[0.25em] text-[#E5C77A] font-sans font-semibold">
                   Estate Landscape
                 </span>
-                <p className="font-serif text-lg font-medium">Misty mountain slopes & fertile soils</p>
+                <p className="font-serif text-lg font-medium">Terraced garden slopes & pristine hill estates</p>
               </div>
             </div>
 
             {/* Overlapping secondary photo */}
             <div className="hidden sm:block absolute -bottom-10 -right-6 w-56 h-64 rounded-xl overflow-hidden shadow-2xl border-4 border-[#F7F1E5] z-20 group">
               <img
-                src="public/images/fresh-tea-leaves.jpg"
+                src="images/fresh-tea-leaves.jpg"
                 alt="Two leaves and a bud with morning dew"
                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                 loading="lazy"
