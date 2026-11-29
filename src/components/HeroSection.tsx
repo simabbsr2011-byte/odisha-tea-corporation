@@ -126,14 +126,16 @@ export const HeroSection: React.FC = () => {
       const progress = Math.min(Math.max(-rect.top / totalScrollable, 0), 1);
       targetFrameRef.current = progress * (TOTAL_FRAMES - 1);
 
-      // Stage 1 & 2 Text choreography
+      // Stage 1 & 2 Text choreography (enhanced readability & natural fade)
       if (textStage1Ref.current) {
-        if (progress < 0.28) {
-          const fadeOut = Math.max(0, 1 - progress / 0.22);
-          const moveUp = progress * 140;
+        if (progress < 0.32) {
+          const fadeOut = progress < 0.12
+            ? 1
+            : Math.max(0, 1 - (progress - 0.12) / 0.18);
+          const moveUp = Math.max(0, (progress - 0.08) * 110);
           textStage1Ref.current.style.opacity = String(fadeOut);
           textStage1Ref.current.style.transform = `translateY(-${moveUp}px)`;
-          textStage1Ref.current.style.pointerEvents = progress > 0.15 ? 'none' : 'auto';
+          textStage1Ref.current.style.pointerEvents = progress > 0.22 ? 'none' : 'auto';
         } else {
           textStage1Ref.current.style.opacity = '0';
           textStage1Ref.current.style.pointerEvents = 'none';
@@ -189,6 +191,7 @@ export const HeroSection: React.FC = () => {
 
         {/* Ambient Film Vignette Overlay */}
         <div className="absolute inset-0 bg-gradient-to-t from-[#09291E] via-transparent to-black/40 pointer-events-none z-10" />
+        <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/55 sm:via-black/40 to-transparent pointer-events-none z-10" />
         <div className="absolute inset-0 bg-radial-gradient from-transparent via-transparent to-black/50 pointer-events-none z-10" />
 
         {/* Stage 1 Editorial Headlines */}
@@ -196,40 +199,29 @@ export const HeroSection: React.FC = () => {
           ref={textStage1Ref}
           className="relative z-20 h-full max-w-7xl mx-auto px-5 sm:px-12 flex flex-col justify-center items-start transition-opacity duration-300 will-change-transform"
         >
-          <div className="max-w-2xl pt-20 sm:pt-0">
-            {/* Editorial Kicker */}
-            <div className="inline-flex items-center gap-2.5 sm:gap-3 px-3.5 py-1.5 rounded-full bg-[#123B2A]/70 border border-[#C7A45B]/40 backdrop-blur-md mb-4 sm:mb-6">
-              <span className="w-2 h-2 rounded-full bg-[#C7A45B] animate-pulse" />
-              <span className="text-[10px] sm:text-[11px] font-sans font-medium uppercase tracking-[0.25em] sm:tracking-[0.28em] text-[#E9DCC5]">
-                Estate Orthodox Tea
-              </span>
-            </div>
-
-            {/* Main Headline */}
-            <h1 className="font-serif text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-[#F7F1E5] tracking-tight leading-[1.1] mb-4 sm:mb-6 drop-shadow-md">
+          <div className="max-w-2xl pt-16 sm:pt-0 p-6 sm:p-8 rounded-3xl bg-black/40 backdrop-blur-sm border border-white/10 shadow-2xl">
+            {/* Main Headline with high-contrast typography */}
+            <h1 className="font-serif text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white tracking-tight leading-[1.12] mb-5 drop-shadow-[0_4px_20px_rgba(0,0,0,0.95)]">
               A Taste of Nature.
               <br />
-              <span className="text-[#C7A45B] italic font-normal">A Legacy of Tea.</span>
+              <span className="text-[#F5D88A] font-bold italic drop-shadow-[0_4px_24px_rgba(0,0,0,1)] tracking-normal">
+                A Legacy of Tea.
+              </span>
             </h1>
 
-            {/* Supporting Text */}
-            <p className="font-sans text-sm sm:text-base md:text-lg text-[#E9DCC5]/90 font-light leading-relaxed mb-6 sm:mb-8 max-w-xl drop-shadow">
+            {/* Supporting Describe Text - highly visible and readable */}
+            <p className="font-sans text-sm sm:text-base lg:text-lg text-[#FAF7F2] font-normal sm:font-medium leading-relaxed mb-8 max-w-xl drop-shadow-[0_2px_12px_rgba(0,0,0,0.95)]">
               Discover the richness of tea, crafted to bring nature closer to every cup. Handcrafted single-origin orthodox leaves celebrating health, serenity, and timeless craftsmanship.
             </p>
 
-            {/* CTAs (Mobile Stacked & Touch-Friendly) */}
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 w-full sm:w-auto">
+            {/* For Distributor Enquiry CTA button (Navigates to Contact Form) */}
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 w-full sm:w-auto">
               <a
-                href="#collection"
-                className="w-full sm:w-auto text-center px-7 py-3.5 rounded-full bg-[#C7A45B] hover:bg-[#E5C77A] active:scale-95 text-[#09291E] font-sans text-xs font-bold uppercase tracking-[0.18em] transition-all duration-300 shadow-xl shadow-black/40"
+                href="#contact"
+                className="inline-flex items-center justify-center gap-3 px-8 sm:px-10 py-4 rounded-full bg-[#C7A45B] hover:bg-[#E5C77A] text-[#09291E] font-sans text-xs sm:text-sm font-extrabold uppercase tracking-[0.2em] transition-all duration-300 shadow-2xl shadow-black/60 hover:scale-105 active:scale-95 border border-[#F7F1E5]/30 group"
               >
-                Explore Our Tea
-              </a>
-              <a
-                href="#story"
-                className="w-full sm:w-auto text-center px-7 py-3.5 rounded-full bg-black/40 hover:bg-[#123B2A]/80 active:scale-95 border border-[#F7F1E5]/40 text-[#F7F1E5] font-sans text-xs font-medium uppercase tracking-[0.18em] backdrop-blur-md transition-all duration-300 hover:border-[#C7A45B]"
-              >
-                Discover Our Story
+                <span>For Distributor Enquiry</span>
+                <span className="text-base font-bold transition-transform duration-300 group-hover:translate-x-1.5">→</span>
               </a>
             </div>
           </div>

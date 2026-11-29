@@ -82,10 +82,10 @@ export const Navbar: React.FC<NavbarProps> = () => {
         {/* CTA Button & Mobile Toggle */}
         <div className="flex items-center gap-4">
           <a
-            href="#collection"
-            className="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-[#C7A45B] bg-[#C7A45B]/10 hover:bg-[#C7A45B] text-[#F7F1E5] hover:text-[#09291E] text-xs font-sans font-semibold tracking-[0.15em] uppercase transition-all duration-300 hover:shadow-lg hover:shadow-[#C7A45B]/20"
+            href="#contact"
+            className="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-[#C7A45B] bg-[#C7A45B]/10 hover:bg-[#C7A45B] text-[#F7F1E5] hover:text-[#09291E] text-xs font-sans font-semibold tracking-[0.15em] uppercase transition-all duration-300 hover:shadow-lg hover:shadow-[#C7A45B]/20 active:scale-95"
           >
-            <span>Explore Collection</span>
+            <span>For Distributor Enquiry</span>
           </a>
 
           {/* Mobile Hamburger Button */}
@@ -127,11 +127,11 @@ export const Navbar: React.FC<NavbarProps> = () => {
 
         <div className="pt-6 border-t border-[#C7A45B]/20 flex flex-col gap-4">
           <a
-            href="#collection"
+            href="#contact"
             onClick={() => setMobileMenuOpen(false)}
             className="w-full text-center py-3.5 rounded-full bg-[#C7A45B] text-[#09291E] font-sans text-xs font-bold tracking-[0.2em] uppercase hover:bg-[#E5C77A] transition-colors"
           >
-            Explore Collection
+            For Distributor Enquiry
           </a>
           <p className="text-center text-[10px] uppercase tracking-[0.25em] text-[#E9DCC5]/60 font-sans">
             The Healthy Life Style
